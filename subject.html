@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -453,7 +452,7 @@ body.dark-mode .pdf-status {
 </div>
 
 <div class="main">
-    <a href="index.html" class="back-button">← Back to My BITM</a>
+    <a href="index.html" class="back-button" id="backButton">← Back to My BITM</a>
 
     <div class="subject-header">
         <h1 id="subjectName">Subject</h1>
@@ -515,6 +514,14 @@ const auth = getAuth(app);
 const params = new URLSearchParams(location.search);
 const semester = params.get("semester");
 const subjectIndex = params.get("subject");
+
+/* BACK TO THE SAME SEMESTER ON THE MAIN PAGE */
+
+const backButton = document.getElementById("backButton");
+
+if (backButton && semester) {
+    backButton.href = `index.html?semester=${encodeURIComponent(semester)}`;
+}
 
 const subjects = {
     1: [
@@ -637,7 +644,8 @@ const chapters = {
         "Emerging Technologies and Digital Transformation"
     ],
 
-    /* Semester 3 - Microprocessor and Computer Architecture */
+    /* SEMESTER 3 - MICROPROCESSOR AND COMPUTER ARCHITECTURE */
+
     "3-0": [
         "Unit 1: Introduction to Microprocessor",
         "Unit 2: 8085 Microprocessor",
@@ -650,7 +658,8 @@ const chapters = {
         "Unit 9: Memory Organization and Multiprocessor System"
     ],
 
-    /* Semester 3 - Web Programming I */
+    /* SEMESTER 3 - WEB PROGRAMMING I */
+
     "3-1": [
         "Unit 1: Web Essentials and Tools",
         "Unit 2: HTML and HTML5: Structuring Documents",
@@ -660,7 +669,8 @@ const chapters = {
         "Unit 6: Web Data and Publishing"
     ],
 
-    /* Semester 3 - Database Management System */
+    /* SEMESTER 3 - DATABASE MANAGEMENT SYSTEM */
+
     "3-2": [
         "Unit 1: Database Concepts and Architecture",
         "Unit 2: Data Modelling Using the ER/EER Model and the Relational Model",
@@ -671,7 +681,8 @@ const chapters = {
         "Unit 7: Advanced Topics"
     ],
 
-    /* Semester 3 - Financial Accounting and Analysis */
+    /* SEMESTER 3 - FINANCIAL ACCOUNTING */
+
     "3-3": [
         "Unit 1: Introduction to Financial Accounting",
         "Unit 2: Conceptual Framework and Accounting Process of Transactions",
@@ -681,7 +692,8 @@ const chapters = {
         "Unit 6: Analyzing Financial Statements"
     ],
 
-    /* Semester 3 - Business Statistics */
+    /* SEMESTER 3 - BUSINESS STATISTICS */
+
     "3-4": [
         "Unit 1: Describing Data using Graphs and Tables",
         "Unit 2: Describing Data Using Numerical Measures",
@@ -711,6 +723,7 @@ let savedNotes = [];
 if (!subjectName) {
     document.getElementById("subjectName").textContent =
         "Subject not found";
+
     document.getElementById("semesterName").textContent = "";
 
     pageStatus.textContent =
@@ -821,40 +834,44 @@ function renderChapters() {
         const savedPdfs = document.createElement("div");
         savedPdfs.className = "saved-pdfs";
 
-       
-["Syllabus", "Assignment"].forEach(type => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "pdf-button";
-    button.textContent = type;
+        ["Syllabus", "Assignment"].forEach(type => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "pdf-button";
+            button.textContent = type;
 
-    button.addEventListener("click", () => {
-        const matchingNotes = getChapterNotes(chapterNumber)
-            .filter(note =>
-                note.type === type && isValidPdfLink(note.pdfLink)
-            );
+            button.addEventListener("click", () => {
+                const matchingNotes = getChapterNotes(chapterNumber)
+                    .filter(note =>
+                        note.type === type &&
+                        isValidPdfLink(note.pdfLink)
+                    );
 
-        if (matchingNotes.length === 0) {
-            alert(`No ${type} PDF is available for this chapter yet.`);
-            return;
-        }
+                if (matchingNotes.length === 0) {
+                    alert(`No ${type} PDF is available for this chapter yet.`);
+                    return;
+                }
 
-        matchingNotes.forEach(note => {
-            window.open(note.pdfLink, "_blank", "noopener,noreferrer");
+                matchingNotes.forEach(note => {
+                    window.open(
+                        note.pdfLink,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+                });
+            });
+
+            options.appendChild(button);
         });
-    });
 
-    options.appendChild(button);
-});
-
-getChapterNotes(chapterNumber).forEach(note => {
-    if (
-        !["Syllabus", "Assignment"].includes(note.type) &&
-        isValidPdfLink(note.pdfLink)
-    ) {
-        savedPdfs.appendChild(makePdfLink(note));
-    }
-});
+        getChapterNotes(chapterNumber).forEach(note => {
+            if (
+                !["Syllabus", "Assignment"].includes(note.type) &&
+                isValidPdfLink(note.pdfLink)
+            ) {
+                savedPdfs.appendChild(makePdfLink(note));
+            }
+        });
 
         if (isAdmin) {
             const addButton = document.createElement("button");
