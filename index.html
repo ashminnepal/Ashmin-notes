@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,8 +18,6 @@ body{
     color:#111827;
     transition:0.3s;
 }
-
-/* HEADER - ORIGINAL PC DESIGN */
 
 .header{
     background:#F7FBFF;
@@ -129,8 +126,6 @@ body{
     background:#e8f0fe;
 }
 
-/* LOGIN / LOGOUT BUTTON */
-
 .auth-btn{
     padding:10px 17px;
     border:none;
@@ -153,20 +148,14 @@ body{
     cursor:wait;
 }
 
-/* MOBILE BOTTOM NAVIGATION - HIDDEN ON PC */
-
 .mobile-bottom-nav{
     display:none;
 }
-
-/* LAYOUT */
 
 .container{
     display:flex;
     min-height:calc(100vh - 80px);
 }
-
-/* SIDEBAR */
 
 .sidebar{
     width:230px;
@@ -203,8 +192,6 @@ body{
 .menu .item.active:hover{
     background:#0a44a3;
 }
-
-/* MAIN CONTENT */
 
 .main{
     flex:1;
@@ -292,8 +279,6 @@ body{
     font-weight:700;
     line-height:1.4;
 }
-
-/* DARK MODE */
 
 body.dark-mode{
     background:#111827;
@@ -383,8 +368,6 @@ body.dark-mode .chapter-name{
     color:#f9fafb;
 }
 
-/* TABLET - ORIGINAL LAYOUT */
-
 @media(max-width:900px){
     .container{
         flex-direction:column;
@@ -405,11 +388,7 @@ body.dark-mode .chapter-name{
     }
 }
 
-/* MOBILE-ONLY CHANGES */
-
 @media(max-width:700px){
-
-    /* Top row: logo | search | profile */
 
     .header{
         display:grid;
@@ -457,8 +436,6 @@ body.dark-mode .chapter-name{
         font-size:12px;
     }
 
-    /* Keep only the profile photo in the top-right */
-
     .actions{
         display:flex;
         justify-content:flex-end;
@@ -480,8 +457,6 @@ body.dark-mode .chapter-name{
         width:36px;
         height:36px;
     }
-
-    /* Bottom bar: original icons and login button */
 
     .mobile-bottom-nav{
         display:flex;
@@ -528,8 +503,6 @@ body.dark-mode .chapter-name{
     body.dark-mode .mobile-bottom-nav .icon:hover{
         background:#4b5563;
     }
-
-    /* Keep page content clear of the fixed bottom bar */
 
     .main{
         padding:18px;
@@ -601,12 +574,9 @@ body.dark-mode .chapter-name{
     }
 }
 </style>
-
 </head>
 
 <body>
-
-<!-- HEADER -->
 
 <div class="header">
 
@@ -629,8 +599,6 @@ body.dark-mode .chapter-name{
 
     <div class="actions">
 
-        <!-- PC LOGIN / LOGOUT BUTTON -->
-
         <button
             id="authBtn"
             class="auth-btn"
@@ -639,8 +607,6 @@ body.dark-mode .chapter-name{
             disabled
         >Checking...</button>
 
-        <!-- PROFILE PHOTO -->
-
         <a href="profile.html">
             <img
                 src="profile.jpg"
@@ -648,8 +614,6 @@ body.dark-mode .chapter-name{
                 alt="Profile"
             >
         </a>
-
-        <!-- ORIGINAL PC ICONS -->
 
         <div class="icon" title="Notifications">
             🔔
@@ -668,8 +632,6 @@ body.dark-mode .chapter-name{
 
     </div>
 </div>
-
-<!-- MOBILE BOTTOM NAVIGATION -->
 
 <div class="mobile-bottom-nav">
 
@@ -697,8 +659,6 @@ body.dark-mode .chapter-name{
     >🌙</div>
 
 </div>
-
-<!-- LAYOUT -->
 
 <div class="container">
 
@@ -739,8 +699,6 @@ body.dark-mode .chapter-name{
 </div>
 
 <script>
-/* SUBJECTS */
-
 const semesters = {
     1:[
         "Foundation of Information Technology",
@@ -807,11 +765,15 @@ const semesters = {
 
 /* SHOW SEMESTER */
 
-function showSemester(sem,btn){
+function showSemester(sem,btn,updateUrl=true){
     document.querySelectorAll(".semester-buttons button")
         .forEach(b=>b.classList.remove("active"));
 
-    btn.classList.add("active");
+    const semesterButton = btn || document.querySelector(
+        `.semester-buttons button:nth-child(${sem})`
+    );
+
+    if (semesterButton) semesterButton.classList.add("active");
 
     document.getElementById("title").innerText =
         `Semester ${sem} Subjects`;
@@ -835,6 +797,12 @@ function showSemester(sem,btn){
         card.append(number,name);
         container.appendChild(card);
     });
+
+    if(updateUrl){
+        const url = new URL(window.location.href);
+        url.searchParams.set("semester",sem);
+        history.replaceState({semester:sem},"",url);
+    }
 }
 
 /* OPEN SUBJECT */
@@ -843,6 +811,16 @@ function openSubject(sem,index){
     window.location.href =
         `subject.html?semester=${sem}&subject=${index}`;
 }
+
+/* RESTORE SEMESTER */
+
+window.addEventListener("DOMContentLoaded",function(){
+    const savedSemester = new URLSearchParams(window.location.search).get("semester");
+
+    if(savedSemester && semesters[savedSemester]){
+        showSemester(Number(savedSemester),null,false);
+    }
+});
 
 /* DARK MODE */
 
@@ -859,8 +837,6 @@ function toggleDarkMode(){
     updateDarkIcons();
 }
 
-/* UPDATE BOTH DARK MODE ICONS */
-
 function updateDarkIcons(){
     const enabled =
         document.body.classList.contains("dark-mode");
@@ -871,8 +847,6 @@ function updateDarkIcons(){
     document.getElementById("mobileDarkButton").innerText = icon;
 }
 
-/* LOAD SAVED DARK MODE */
-
 window.addEventListener("DOMContentLoaded",function(){
     const enabled =
         localStorage.getItem("darkMode")==="enabled";
@@ -881,9 +855,6 @@ window.addEventListener("DOMContentLoaded",function(){
     updateDarkIcons();
 });
 </script>
-
-<!-- FIREBASE LOGIN / LOGOUT -->
-
 
 <script type="module">
 import { initializeApp, getApps, getApp }
@@ -936,6 +907,7 @@ onAuthStateChanged(auth, user => {
         user ? user.email : "Not logged in"
     );
 });
+
 window.handleAuthClick = async function() {
     if (!authReady) return;
 
@@ -960,7 +932,6 @@ window.handleAuthClick = async function() {
     }
 };
 </script>
-
 
 </body>
 </html>
