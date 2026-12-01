@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -377,6 +378,30 @@ body{
 
 .notification-pdf:hover{
     background:#083c91;
+}
+
+/* DELETE MESSAGE BUTTON */
+
+.delete-message-button{
+    display:block;
+    margin-top:10px;
+    padding:7px 12px;
+    border:none;
+    border-radius:8px;
+    background:#dc2626;
+    color:white;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.delete-message-button:hover{
+    background:#b91c1c;
+}
+
+.delete-message-button:disabled{
+    opacity:0.6;
+    cursor:wait;
 }
 
 .no-notifications{
@@ -873,8 +898,6 @@ body.dark-mode .composer-status{
             <div class="no-notifications">Loading messages...</div>
         </div>
 
-        <!-- MESSAGE BOX FOR EVERYONE -->
-
         <form class="message-composer" id="messageComposer">
 
             <div class="attachment-name" id="attachmentName"></div>
@@ -1096,6 +1119,8 @@ import {
     collection,
     getDocs,
     addDoc,
+    deleteDoc,
+    doc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
@@ -1130,7 +1155,7 @@ function updateAdminComposer(user){
     composer.classList.add("show");
 }
 
-/* LOGIN STATUS - ORIGINAL LOGIN SYSTEM */
+/* LOGIN STATUS */
 
 let authReady = false;
 
@@ -1213,9 +1238,9 @@ async function loadNotifications(){
     try{
         const snapshot = await getDocs(collection(db,"notifications"));
 
-        const notifications = snapshot.docs.map(doc=>({
-            id:doc.id,
-            ...doc.data()
+        const notifications = snapshot.docs.map(docSnapshot=>({
+            id:docSnapshot.id,
+            ...docSnapshot.data()
         }));
 
         notifications.sort((a,b)=>{
@@ -1266,6 +1291,11 @@ async function loadNotifications(){
                 ${dateText
                     ? `<div class="notification-date">${dateText}</div>`
                     : ""}
+                <button class="delete-message-button"
+                    type="button"
+                    data-delete-id="${escapeHTML(notification.id)}">
+                    🗑 Delete
+                </button>
             `;
 
             list.appendChild(item);
@@ -1280,6 +1310,47 @@ async function loadNotifications(){
             '<div class="no-notifications">Unable to load messages. Please try again.</div>';
     }
 }
+
+/* DELETE MESSAGE - EVERYONE CAN DELETE */
+
+document.getElementById("notificationList")
+.addEventListener("click",async event=>{
+
+    const button = event.target.closest(".delete-message-button");
+
+    if(!button) return;
+
+    const messageId = button.dataset.deleteId;
+
+    if(!messageId) return;
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this message? This cannot be undone."
+    );
+
+    if(!confirmed) return;
+
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try{
+        await deleteDoc(
+            doc(db,"notifications",messageId)
+        );
+
+        await loadNotifications();
+
+    }catch(error){
+        console.error("Delete message error:",error);
+
+        alert(
+            "Unable to delete this message. Please check your Firestore Rules."
+        );
+
+        button.disabled = false;
+        button.textContent = "🗑 Delete";
+    }
+});
 
 /* OPEN AND CLOSE MESSAGES */
 
@@ -1359,7 +1430,6 @@ composer.addEventListener("submit",async event=>{
         return;
     }
 
-    // PDF upload still requires a logged-in user.
     if(file && !auth.currentUser){
         status.textContent = "Please log in to upload a PDF. You can send text without logging in.";
         return;
@@ -1405,10 +1475,6 @@ composer.addEventListener("submit",async event=>{
             pdfLink = result.pdfLink;
             storagePath = result.path || "";
         }
-
-        // Save the message to Firestore.
-        // This works for logged-in and logged-out visitors,
-        // provided the Firestore Rules allow public creation.
 
         await addDoc(collection(db,"notifications"),{
             title:"",
