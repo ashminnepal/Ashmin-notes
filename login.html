@@ -1,10 +1,9 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Login - My BITM Notes</title>
 
 <style>
@@ -22,8 +21,6 @@ body {
     display: flex;
     flex-direction: column;
 }
-
-/* TOP HEADER */
 
 .header {
     width: 100%;
@@ -76,8 +73,6 @@ body {
     text-decoration: underline;
 }
 
-/* MAIN LAYOUT */
-
 .main {
     flex: 1;
     display: flex;
@@ -94,8 +89,6 @@ body {
     align-items: center;
     gap: 55px;
 }
-
-/* WELCOME SECTION */
 
 .welcome {
     padding: 15px;
@@ -157,8 +150,6 @@ body {
     font-size: 19px;
 }
 
-/* LOGIN CARD */
-
 .login-card {
     background: white;
     border-radius: 24px;
@@ -191,8 +182,6 @@ body {
     line-height: 1.6;
     margin-bottom: 28px;
 }
-
-/* FORM */
 
 .form-group {
     margin-bottom: 20px;
@@ -270,8 +259,6 @@ body {
     text-decoration: underline;
 }
 
-/* LOGIN BUTTON */
-
 .login-button {
     width: 100%;
     padding: 15px;
@@ -297,8 +284,6 @@ body {
     transform: none;
 }
 
-/* STATUS MESSAGE */
-
 .message {
     display: none;
     padding: 12px 14px;
@@ -306,6 +291,7 @@ body {
     border-radius: 10px;
     font-size: 13px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .message.error {
@@ -332,16 +318,12 @@ body {
     margin-top: 23px;
 }
 
-/* FOOTER */
-
 .footer {
     text-align: center;
     padding: 20px;
     color: #6b7280;
     font-size: 13px;
 }
-
-/* MOBILE */
 
 @media (max-width: 800px) {
     .login-layout {
@@ -378,7 +360,6 @@ body {
     }
 }
 
-```css
 @media (max-width: 480px) {
     .header {
         padding: 12px 14px;
@@ -426,18 +407,14 @@ body {
         font-size: 24px;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header class="header">
     <div class="logo">
         <div class="logo-icon">📘</div>
-
         <div>
             <h1>My BITM Notes</h1>
             <p>Your learning space</p>
@@ -447,16 +424,10 @@ body {
     <a href="index.html" class="back-link">← Back to Home</a>
 </header>
 
-<!-- MAIN CONTENT -->
-
 <main class="main">
-
     <div class="login-layout">
 
-        <!-- WELCOME SECTION -->
-
         <section class="welcome">
-
             <div class="welcome-label">
                 🎓 YOUR STUDY COMPANION
             </div>
@@ -473,7 +444,6 @@ body {
             </p>
 
             <div class="benefits">
-
                 <div class="benefit">
                     <div class="benefit-icon">📚</div>
                     <span>Access your semester-wise study materials</span>
@@ -488,15 +458,10 @@ body {
                     <div class="benefit-icon">💡</div>
                     <span>Make your study sessions more productive</span>
                 </div>
-
             </div>
-
         </section>
 
-        <!-- LOGIN FORM -->
-
         <section class="login-card">
-
             <div class="card-icon">👋</div>
 
             <h2>Sign in to your account</h2>
@@ -506,7 +471,6 @@ body {
             </p>
 
             <form id="loginForm">
-
                 <div class="form-group">
                     <label for="email">Email address</label>
 
@@ -514,6 +478,7 @@ body {
                         <input
                             type="email"
                             id="email"
+                            name="email"
                             placeholder="Enter your email"
                             autocomplete="username"
                             required
@@ -528,6 +493,7 @@ body {
                         <input
                             type="password"
                             id="password"
+                            name="password"
                             class="password-input"
                             placeholder="Enter your password"
                             autocomplete="current-password"
@@ -563,24 +529,19 @@ body {
                     class="login-button"
                     id="loginButton"
                 >Login to My BITM Notes →</button>
-
             </form>
 
             <div class="security-note">
                 🔒 Secure sign-in powered by Firebase
             </div>
-
         </section>
 
     </div>
-
 </main>
 
 <footer class="footer">
     © 2026 My BITM Notes. Made for better learning.
 </footer>
-
-<!-- FIREBASE AUTHENTICATION -->
 
 <script type="module">
 
@@ -595,7 +556,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDi2MagVoXj6STUHRg8tCAp53RuoFsTN2M",
+    apiKey: "AIzaSyDi2MagVoXj6STUHR8tCAp53RuoFsTN2M",
     authDomain: "my-bitm-notes.firebaseapp.com",
     projectId: "my-bitm-notes",
     storageBucket: "my-bitm-notes.firebasestorage.app",
@@ -664,29 +625,11 @@ loginForm.addEventListener("submit", async function (event) {
         window.location.replace("index.html");
 
     } catch (error) {
-        console.error("Login error:", error.code);
+        console.error("Firebase Login Error:", error);
 
-        if (
-            error.code === "auth/invalid-credential" ||
-            error.code === "auth/wrong-password" ||
-            error.code === "auth/user-not-found"
-        ) {
-            showMessage("Invalid email or password. Please try again.");
-        } else if (error.code === "auth/invalid-email") {
-            showMessage("Please enter a valid email address.");
-        } else if (error.code === "auth/too-many-requests") {
-            showMessage("Too many attempts. Please wait a while and try again.");
-        } else if (
-            error.code === "auth/network-request-failed"
-        ) {
-            showMessage("Network error. Check your internet connection.");
-        } else if (
-            error.code === "auth/user-disabled"
-        ) {
-            showMessage("This account has been disabled. Please contact the administrator.");
-        } else {
-            showMessage("Unable to sign in right now. Please try again.");
-        }
+        showMessage(
+            "Firebase Error: " + error.code + " - " + error.message
+        );
 
         loginButton.disabled = false;
         loginButton.textContent = "Login to My BITM Notes →";
@@ -718,7 +661,7 @@ forgotPassword.addEventListener("click", async function () {
         );
 
     } catch (error) {
-        console.error("Password reset error:", error.code);
+        console.error("Password reset error:", error);
 
         if (error.code === "auth/invalid-email") {
             showMessage("Please enter a valid email address.");
@@ -737,4 +680,4 @@ forgotPassword.addEventListener("click", async function () {
 
 </body>
 </html>
-```
+
