@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -280,6 +281,109 @@ body{
     line-height:1.4;
 }
 
+/* NOTIFICATION PANEL */
+
+.notification-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.notification-overlay.show{
+    display:flex;
+}
+
+.notification-panel{
+    background:white;
+    color:#111827;
+    width:100%;
+    max-width:550px;
+    max-height:85vh;
+    overflow-y:auto;
+    border-radius:20px;
+    padding:22px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.25);
+}
+
+.notification-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.notification-header h2{
+    color:#0b4db8;
+    font-size:22px;
+}
+
+.notification-close{
+    border:none;
+    background:#f1f5f9;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    color:#111827;
+}
+
+.notification-item{
+    padding:16px;
+    border:1px solid #dbe3f0;
+    border-radius:14px;
+    margin-bottom:14px;
+    background:#f8fbff;
+}
+
+.notification-item h3{
+    font-size:17px;
+    margin-bottom:8px;
+    color:#0b4db8;
+}
+
+.notification-message{
+    font-size:14px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    margin-bottom:10px;
+}
+
+.notification-date{
+    font-size:12px;
+    color:#6b7280;
+    margin-bottom:12px;
+}
+
+.notification-pdf{
+    display:inline-block;
+    background:#0b4db8;
+    color:white;
+    padding:10px 14px;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    margin-top:5px;
+}
+
+.notification-pdf:hover{
+    background:#083c91;
+}
+
+.no-notifications{
+    text-align:center;
+    padding:30px 15px;
+    color:#6b7280;
+}
+
 body.dark-mode{
     background:#111827;
     color:#f9fafb;
@@ -366,6 +470,39 @@ body.dark-mode .chapter-number{
 
 body.dark-mode .chapter-name{
     color:#f9fafb;
+}
+
+/* DARK MODE NOTIFICATIONS */
+
+body.dark-mode .notification-panel{
+    background:#1f2937;
+    color:#f9fafb;
+}
+
+body.dark-mode .notification-header h2{
+    color:#60a5fa;
+}
+
+body.dark-mode .notification-close{
+    background:#374151;
+    color:white;
+}
+
+body.dark-mode .notification-item{
+    background:#273449;
+    border-color:#374151;
+}
+
+body.dark-mode .notification-item h3{
+    color:#60a5fa;
+}
+
+body.dark-mode .notification-date{
+    color:#9ca3af;
+}
+
+body.dark-mode .no-notifications{
+    color:#9ca3af;
 }
 
 @media(max-width:900px){
@@ -615,9 +752,12 @@ body.dark-mode .chapter-name{
             >
         </a>
 
-        <div class="icon" title="Notifications">
-            🔔
-        </div>
+        <button
+            class="icon"
+            title="Notifications"
+            onclick="openNotifications()"
+            type="button"
+        >🔔</button>
 
         <div
             class="icon"
@@ -635,9 +775,12 @@ body.dark-mode .chapter-name{
 
 <div class="mobile-bottom-nav">
 
-    <div class="icon" title="Notifications">
-        🔔
-    </div>
+    <button
+        class="icon"
+        title="Notifications"
+        onclick="openNotifications()"
+        type="button"
+    >🔔</button>
 
     <div class="icon" title="Settings">
         ⚙️
@@ -658,6 +801,37 @@ body.dark-mode .chapter-name{
         title="Dark Mode"
     >🌙</div>
 
+</div>
+
+<!-- NOTIFICATION POPUP -->
+
+<div
+    class="notification-overlay"
+    id="notificationOverlay"
+    onclick="closeNotifications(event)"
+>
+    <div
+        class="notification-panel"
+        onclick="event.stopPropagation()"
+    >
+
+        <div class="notification-header">
+            <h2>🔔 Notifications</h2>
+
+            <button
+                class="notification-close"
+                onclick="closeNotifications()"
+                type="button"
+            >✕</button>
+        </div>
+
+        <div id="notificationList">
+            <div class="no-notifications">
+                Loading notifications...
+            </div>
+        </div>
+
+    </div>
 </div>
 
 <div class="container">
@@ -866,6 +1040,12 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 
+import {
+    getFirestore,
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
 const firebaseConfig = {
     apiKey: "AIzaSyDi2MagVoXj6STUHRg8tCAp53RuoFsTN2M",
     authDomain: "my-bitm-notes.firebaseapp.com",
@@ -881,6 +1061,7 @@ const app = getApps().length
     : initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 const authButtons = [
     document.getElementById("authBtn"),
@@ -931,6 +1112,171 @@ window.handleAuthClick = async function() {
         updateButtons(auth.currentUser);
     }
 };
+
+/* NOTIFICATIONS */
+
+function getNotificationDate(notification){
+    const value = notification.createdAt || notification.date;
+
+    if(!value) return null;
+
+    if(typeof value.toDate === "function"){
+        return value.toDate();
+    }
+
+    if(value instanceof Date){
+        return value;
+    }
+
+    if(typeof value === "number"){
+        return new Date(value);
+    }
+
+    if(typeof value === "string"){
+        const date = new Date(value);
+        return isNaN(date.getTime()) ? null : date;
+    }
+
+    return null;
+}
+
+function escapeHTML(value){
+    return String(value ?? "")
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+window.openNotifications = async function(){
+    const overlay = document.getElementById("notificationOverlay");
+    const list = document.getElementById("notificationList");
+
+    overlay.classList.add("show");
+
+    list.innerHTML = `
+        <div class="no-notifications">
+            Loading notifications...
+        </div>
+    `;
+
+    try{
+        const snapshot = await getDocs(
+            collection(db,"notifications")
+        );
+
+        const notifications = snapshot.docs.map(doc => ({
+            id:doc.id,
+            ...doc.data()
+        }));
+
+        notifications.sort((a,b)=>{
+            const dateA = getNotificationDate(a);
+            const dateB = getNotificationDate(b);
+
+            return (dateB ? dateB.getTime() : 0) -
+                   (dateA ? dateA.getTime() : 0);
+        });
+
+        if(notifications.length === 0){
+            list.innerHTML = `
+                <div class="no-notifications">
+                    <p>No notifications yet.</p>
+                </div>
+            `;
+            return;
+        }
+
+        list.innerHTML = "";
+
+        notifications.forEach(notification=>{
+            const item = document.createElement("div");
+            item.className = "notification-item";
+
+            const title = escapeHTML(
+                notification.title || "Notification"
+            );
+
+            const message = escapeHTML(
+                notification.message || ""
+            );
+
+            const date = getNotificationDate(notification);
+
+            const dateText = date
+                ? date.toLocaleString()
+                : "";
+
+            let pdfLink = notification.pdfLink || "";
+
+            if(!pdfLink && notification.pdfUrl){
+                pdfLink = notification.pdfUrl;
+            }
+
+            let pdfHTML = "";
+
+            if(pdfLink){
+                pdfHTML = `
+                    <a
+                        class="notification-pdf"
+                        href="${escapeHTML(pdfLink)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        📄 Open PDF
+                    </a>
+                `;
+            }
+
+            item.innerHTML = `
+                <h3>${title}</h3>
+
+                <div class="notification-message">
+                    ${message}
+                </div>
+
+                ${dateText ? `
+                    <div class="notification-date">
+                        ${escapeHTML(dateText)}
+                    </div>
+                ` : ""}
+
+                ${pdfHTML}
+            `;
+
+            list.appendChild(item);
+        });
+
+    }catch(error){
+        console.error("Notification loading error:",error);
+
+        list.innerHTML = `
+            <div class="no-notifications">
+                <p>Unable to load notifications.</p>
+                <p>Please try again later.</p>
+            </div>
+        `;
+    }
+};
+
+window.closeNotifications = function(event){
+    if(event && event.target !== event.currentTarget){
+        return;
+    }
+
+    document.getElementById("notificationOverlay")
+        .classList.remove("show");
+};
+
+/* CLOSE WITH ESCAPE KEY */
+
+document.addEventListener("keydown",function(event){
+    if(event.key === "Escape"){
+        document.getElementById("notificationOverlay")
+            .classList.remove("show");
+    }
+});
 </script>
 
 </body>
