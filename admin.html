@@ -2,508 +2,1150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My BITM Notes - Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My BITM Notes - Admin</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* {
+    box-sizing: border-box;
+}
 
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f4f7fb;
+    color: #111827;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    margin: 30px auto;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+h1, h2 {
+    color: #0b4db8;
+    margin-top: 0;
+}
+
+input, select, textarea, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input, select, textarea {
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #111827;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    background: #0b4db8;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary {
+    background: #e8f0ff;
+    color: #0b4db8;
+}
+
+.danger {
+    background: #b91c1c;
+}
+
+.password-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.password-box input {
+    min-width: 0;
+    flex: 1;
+}
+
+.password-box button {
+    width: auto;
+    min-width: 85px;
+}
+
+.hidden {
+    display: none;
+}
+
+.note {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-wrap: anywhere;
+}
+
+.note a {
+    color: #0b4db8;
+}
+
+#message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+}
+
+.small {
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notification-item {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 16px 0;
+    overflow-wrap: anywhere;
+}
+
+.notification-item a {
+    color: #0b4db8;
+}
+
+@media(max-width:600px) {
     body {
-      margin: 0;
-      padding: 20px;
-      background: #f4f7fb;
-      color: #111827;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 750px;
-      margin: 30px auto;
+        padding: 10px;
     }
 
     .card {
-      background: white;
-      padding: 24px;
-      margin-bottom: 20px;
-      border-radius: 14px;
-      box-shadow: 0 3px 15px #00000010;
+        padding: 18px;
     }
-
-    h1, h2 { color: #0b4db8; margin-top: 0; }
-
-    input, select, button {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border-radius: 8px;
-      font-size: 15px;
-    }
-
-    input, select {
-      border: 1px solid #d1d5db;
-      background: white;
-      color: #111827;
-    }
-
-    button {
-      border: none;
-      background: #0b4db8;
-      color: white;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    button:hover { opacity: 0.9; }
-    button:disabled { opacity: 0.6; cursor: wait; }
-
-    .secondary { background: #e8f0ff; color: #0b4db8; }
-    .danger { background: #b91c1c; }
-
-    .password-box {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .password-box input { min-width: 0; flex: 1; }
-    .password-box button { width: auto; min-width: 85px; }
-    .hidden { display: none; }
-
-    .note {
-      padding: 14px 0;
-      border-bottom: 1px solid #e5e7eb;
-      overflow-wrap: anywhere;
-    }
-
-    .note a { color: #0b4db8; }
-
-    #message {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      margin-top: 12px;
-    }
-
-    .small {
-      color: #6b7280;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
+
+<div class="container">
 
     <div class="card">
-      <h1>My BITM Notes</h1>
-      <p>Admin Dashboard</p>
-      <div id="message" role="status"></div>
+        <h1>My BITM Notes</h1>
+        <p>Admin Dashboard</p>
+        <div id="message" role="status"></div>
     </div>
 
     <section id="loginSection" class="card">
-      <h2>Admin Login</h2>
 
-      <form id="loginForm">
-        <label for="email">Email address</label>
-        <input id="email" type="email"
-               placeholder="Enter your email" required>
+        <h2>Admin Login</h2>
 
-        <label for="password">Password</label>
-        <div class="password-box">
-          <input id="password" type="password"
-                 placeholder="Enter your password" required>
-          <button type="button" id="togglePassword"
-                  class="secondary">Show</button>
-        </div>
+        <form id="loginForm">
 
-        <button type="submit">Login</button>
-      </form>
+            <label for="email">Email address</label>
+            <input id="email" type="email"
+                   placeholder="Enter your email" required>
 
-      <button type="button" id="forgotPassword"
-              class="secondary">Forgot Password?</button>
+            <label for="password">Password</label>
 
-      <p class="small">
-        Enter your email address above before requesting a password reset.
-      </p>
+            <div class="password-box">
+                <input id="password" type="password"
+                       placeholder="Enter your password" required>
+
+                <button type="button" id="togglePassword"
+                        class="secondary">Show</button>
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <button type="button" id="forgotPassword"
+                class="secondary">Forgot Password?</button>
+
+        <p class="small">
+            Enter your email address above before requesting a password reset.
+        </p>
+
     </section>
 
     <section id="dashboard" class="hidden">
 
-      <div class="card">
-        <h2>Welcome, Admin</h2>
-        <p id="signedInEmail"></p>
-        <button id="logoutButton" class="danger">Logout</button>
-      </div>
+        <div class="card">
 
-      <div class="card">
-        <h2>Add Notes or Assignment</h2>
+            <h2>Welcome, Admin</h2>
+            <p id="signedInEmail"></p>
 
-        <form id="noteForm">
-          <label for="semester">Semester</label>
-          <select id="semester" required>
-            <option value="">Select semester</option>
-            <option>Semester 1</option>
-            <option>Semester 2</option>
-            <option>Semester 3</option>
-            <option>Semester 4</option>
-            <option>Semester 5</option>
-            <option>Semester 6</option>
-            <option>Semester 7</option>
-            <option>Semester 8</option>
-          </select>
+            <button id="logoutButton" class="danger">
+                Logout
+            </button>
 
-          <label for="subject">Subject</label>
-          <input id="subject" type="text"
-                 placeholder="Enter subject name" required>
+        </div>
 
-          <label for="chapter">Chapter</label>
-          <input id="chapter" type="text"
-                 placeholder="e.g. Chapter 1" required>
+        <!-- UPLOAD NOTES -->
 
-          <label for="type">Content type</label>
-          <select id="type" required>
-            <option value="Notes">Notes</option>
-            <option value="Assignment">Assignment</option>
-            <option value="Syllabus">Syllabus</option>
-          </select>
+        <div class="card">
 
-          <label for="title">Title</label>
-          <input id="title" type="text"
-                 placeholder="Enter title" required>
+            <h2>Add Notes or Assignment</h2>
 
-          <label for="pdfFile">Select PDF from your device</label>
-          <input id="pdfFile" type="file"
-                 accept=".pdf,application/pdf" required>
+            <form id="noteForm">
 
-          <p class="small">
-            Select a PDF file from your computer. It will be uploaded
-            to Supabase Storage, and its details will be saved in
-            your notes database. Maximum file size: 50 MB.
-          </p>
+                <label for="semester">Semester</label>
 
-          <button id="saveContentButton" type="submit">
-            Upload PDF and Save Content
-          </button>
-        </form>
-      </div>
+                <select id="semester" required>
+                    <option value="">Select semester</option>
+                    <option>Semester 1</option>
+                    <option>Semester 2</option>
+                    <option>Semester 3</option>
+                    <option>Semester 4</option>
+                    <option>Semester 5</option>
+                    <option>Semester 6</option>
+                    <option>Semester 7</option>
+                    <option>Semester 8</option>
+                </select>
 
-      <div class="card">
-        <h2>Saved Content</h2>
-        <button id="refreshButton" class="secondary">
-          Refresh List
-        </button>
-        <div id="notesList">Your saved content will appear here.</div>
-      </div>
+                <label for="subject">Subject</label>
+
+                <input id="subject" type="text"
+                       placeholder="Enter subject name" required>
+
+                <label for="chapter">Chapter</label>
+
+                <input id="chapter" type="text"
+                       placeholder="e.g. Chapter 1" required>
+
+                <label for="type">Content type</label>
+
+                <select id="type" required>
+                    <option value="Notes">Notes</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Syllabus">Syllabus</option>
+                </select>
+
+                <label for="title">Title</label>
+
+                <input id="title" type="text"
+                       placeholder="Enter title" required>
+
+                <label for="pdfFile">Select PDF from your device</label>
+
+                <input id="pdfFile" type="file"
+                       accept=".pdf,application/pdf" required>
+
+                <p class="small">
+                    Maximum file size: 50 MB.
+                </p>
+
+                <button id="saveContentButton" type="submit">
+                    Upload PDF and Save Content
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- SEND NOTIFICATIONS -->
+
+        <div class="card">
+
+            <h2>Send Notification</h2>
+
+            <form id="notificationForm">
+
+                <label for="notificationTitle">
+                    Notification Title
+                </label>
+
+                <input id="notificationTitle" type="text"
+                       placeholder="Enter notification title" required>
+
+                <label for="notificationMessage">
+                    Message
+                </label>
+
+                <textarea id="notificationMessage"
+                          placeholder="Write your notification here..."
+                          required></textarea>
+
+                <label for="notificationPDF">
+                    Attach PDF (optional)
+                </label>
+
+                <input id="notificationPDF" type="file"
+                       accept=".pdf,application/pdf">
+
+                <p class="small">
+                    You can send a text notification or attach a PDF.
+                    Maximum PDF size: 50 MB.
+                </p>
+
+                <button id="sendNotificationButton" type="submit">
+                    Send Notification
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- SAVED NOTIFICATIONS -->
+
+        <div class="card">
+
+            <h2>Sent Notifications</h2>
+
+            <button id="refreshNotificationsButton"
+                    class="secondary">
+                Refresh Notifications
+            </button>
+
+            <div id="notificationsList">
+                Notifications will appear here.
+            </div>
+
+        </div>
+
+        <!-- SAVED CONTENT -->
+
+        <div class="card">
+
+            <h2>Saved Content</h2>
+
+            <button id="refreshButton" class="secondary">
+                Refresh List
+            </button>
+
+            <div id="notesList">
+                Your saved content will appear here.
+            </div>
+
+        </div>
 
     </section>
-  </div>
 
-  <script type="module">
-    import { initializeApp } from
-      "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+</div>
 
-    import {
-      getAuth,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      onAuthStateChanged,
-      signOut
-    } from
-      "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+<script type="module">
 
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDocs,
-      query,
-      orderBy,
-      serverTimestamp
-    } from
-      "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 
-    const firebaseConfig = {
-      
-     apiKey: "AIzaSyDi2MagVoXj6STUHRg8tCAp53rUofsTN2M",
-      authDomain: "my-bitm-notes.firebaseapp.com",
-      projectId: "my-bitm-notes",
-      storageBucket: "my-bitm-notes.firebasestorage.app",
-      messagingSenderId: "806626631556",
-      appId: "1:806626631556:web:3e1ff6d9474580fc5e47d1",
-      measurementId: "G-RYR93GQ15R"
-    };
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    onAuthStateChanged,
+    signOut
+} from
+"https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 
-    const ADMIN_EMAIL = "ashminnepal21@gmail.com".toLowerCase();
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    orderBy,
+    serverTimestamp,
+    deleteDoc,
+    doc
+} from
+"https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
-    const SUPABASE_FUNCTION_URL =
-      "https://alwoegbhtotladrtaouk.supabase.co/functions/v1/upload-pdf";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+const firebaseConfig = {
 
-    const loginSection = document.getElementById("loginSection");
-    const dashboard = document.getElementById("dashboard");
-    const message = document.getElementById("message");
-    const notesList = document.getElementById("notesList");
-    const noteForm = document.getElementById("noteForm");
-    const saveButton = document.getElementById("saveContentButton");
+    apiKey: "AIzaSyDi2MagVoXj6STUHRg8tCAp53rUofsTN2M",
+    authDomain: "my-bitm-notes.firebaseapp.com",
+    projectId: "my-bitm-notes",
+    storageBucket: "my-bitm-notes.firebasestorage.app",
+    messagingSenderId: "806626631556",
+    appId: "1:806626631556:web:3e1ff6d9474580fc5e47d1",
+    measurementId: "G-RYR93GQ15R"
 
-    function showMessage(text, isError = false) {
-      message.textContent = text;
-      message.style.color = isError ? "#b91c1c" : "#166534";
-    }
+};
 
-    function showLogin() {
-      loginSection.classList.remove("hidden");
-      dashboard.classList.add("hidden");
-    }
 
-    function showDashboard(user) {
-      loginSection.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-      document.getElementById("signedInEmail").textContent =
+const ADMIN_EMAIL = "ashminnepal21@gmail.com".toLowerCase();
+
+const SUPABASE_FUNCTION_URL =
+"https://alwoegbhtotladrtaouk.supabase.co/functions/v1/upload-pdf";
+
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const notesList = document.getElementById("notesList");
+const noteForm = document.getElementById("noteForm");
+const saveButton = document.getElementById("saveContentButton");
+
+const notificationForm =
+document.getElementById("notificationForm");
+
+const notificationList =
+document.getElementById("notificationsList");
+
+const notificationButton =
+document.getElementById("sendNotificationButton");
+
+
+function showMessage(text, isError = false) {
+
+    message.textContent = text;
+
+    message.style.color =
+        isError ? "#b91c1c" : "#166534";
+
+}
+
+
+function showLogin() {
+
+    loginSection.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+
+}
+
+
+function showDashboard(user) {
+
+    loginSection.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById("signedInEmail").textContent =
         user.email || "";
-    }
 
-    // Show or hide password.
-    document.getElementById("togglePassword").addEventListener(
-      "click", () => {
-        const password = document.getElementById("password");
-        const button = document.getElementById("togglePassword");
+}
+
+
+// SHOW OR HIDE PASSWORD
+
+document.getElementById("togglePassword").addEventListener(
+    "click", () => {
+
+        const password =
+        document.getElementById("password");
+
+        const button =
+        document.getElementById("togglePassword");
+
         const visible = password.type === "password";
 
         password.type = visible ? "text" : "password";
-        button.textContent = visible ? "Hide" : "Show";
-      }
-    );
 
-    // Admin login.
-    document.getElementById("loginForm").addEventListener(
-      "submit", async (event) => {
+        button.textContent = visible ? "Hide" : "Show";
+
+    }
+);
+
+
+// LOGIN
+
+document.getElementById("loginForm").addEventListener(
+    "submit", async (event) => {
+
         event.preventDefault();
+
         showMessage("Signing in...");
 
         try {
-          const email = document.getElementById("email")
-            .value.trim().toLowerCase();
-          const password = document.getElementById("password").value;
 
-          if (email !== ADMIN_EMAIL) {
-            showMessage(
-              "Access denied. Please use the configured admin email.",
-              true
+            const email =
+            document.getElementById("email")
+                .value.trim().toLowerCase();
+
+            const password =
+            document.getElementById("password").value;
+
+            if (email !== ADMIN_EMAIL) {
+
+                showMessage(
+                    "Access denied. Please use the configured admin email.",
+                    true
+                );
+
+                return;
+            }
+
+            await signInWithEmailAndPassword(
+                auth, email, password
             );
-            return;
-          }
 
-          await signInWithEmailAndPassword(auth, email, password);
         } catch (error) {
-          showMessage("Login failed: " + error.message, true);
-        }
-      }
-    );
 
-    // Password reset.
-    document.getElementById("forgotPassword").addEventListener(
-      "click", async () => {
-        const email = document.getElementById("email")
-          .value.trim().toLowerCase();
+            showMessage(
+                "Login failed: " + error.message,
+                true
+            );
+
+        }
+
+    }
+);
+
+
+// PASSWORD RESET
+
+document.getElementById("forgotPassword").addEventListener(
+    "click", async () => {
+
+        const email =
+        document.getElementById("email")
+            .value.trim().toLowerCase();
 
         if (!email) {
-          showMessage(
-            "Enter your email address first, then click Forgot Password.",
-            true
-          );
-          document.getElementById("email").focus();
-          return;
+
+            showMessage(
+                "Enter your email address first, then click Forgot Password.",
+                true
+            );
+
+            document.getElementById("email").focus();
+
+            return;
         }
 
         if (email !== ADMIN_EMAIL) {
-          showMessage("Enter your admin email address.", true);
-          return;
+
+            showMessage("Enter your admin email address.", true);
+
+            return;
         }
 
         try {
-          await sendPasswordResetEmail(auth, email);
-          showMessage(
-            "If the account exists, a password reset email has been sent. Check your inbox and spam folder."
-          );
+
+            await sendPasswordResetEmail(auth, email);
+
+            showMessage(
+                "If the account exists, a password reset email has been sent. Check your inbox and spam folder."
+            );
+
         } catch (error) {
-          showMessage("Password reset failed: " + error.message, true);
+
+            showMessage(
+                "Password reset failed: " + error.message,
+                true
+            );
+
         }
-      }
-    );
 
-    // Verify the signed-in account.
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
+    }
+);
+
+
+// CHECK LOGIN
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+
         showLogin();
-        return;
-      }
 
-      if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+        return;
+    }
+
+    if ((user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+
         await signOut(auth);
+
         showLogin();
-        showMessage("Access denied. This account is not the admin.", true);
+
+        showMessage(
+            "Access denied. This account is not the admin.",
+            true
+        );
+
         return;
-      }
+    }
 
-      showDashboard(user);
-      await loadNotes();
-    });
+    showDashboard(user);
 
-    // Upload the selected PDF, then save its URL and details in Firestore.
-    noteForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    await loadNotes();
 
-      const user = auth.currentUser;
+    await loadNotifications();
 
-      if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
-        showMessage("You are not authorized to upload content.", true);
+});
+
+
+// UPLOAD NOTES
+
+noteForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const user = auth.currentUser;
+
+    if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+
+        showMessage(
+            "You are not authorized to upload content.",
+            true
+        );
+
         return;
-      }
+    }
 
-      const file = document.getElementById("pdfFile").files[0];
+    const file =
+    document.getElementById("pdfFile").files[0];
 
-      if (!file) {
+    if (!file) {
+
         showMessage("Please select a PDF file.", true);
-        return;
-      }
 
-      if (
+        return;
+    }
+
+    if (
         file.type !== "application/pdf" ||
         !file.name.toLowerCase().endsWith(".pdf")
-      ) {
+    ) {
+
         showMessage("Please select a valid PDF file.", true);
+
         return;
-      }
+    }
 
-      if (file.size === 0 || file.size > 50 * 1024 * 1024) {
-        showMessage("The PDF must be smaller than 50 MB.", true);
+    if (file.size === 0 || file.size > 50 * 1024 * 1024) {
+
+        showMessage(
+            "The PDF must be smaller than 50 MB.",
+            true
+        );
+
         return;
-      }
+    }
 
-      saveButton.disabled = true;
-      saveButton.textContent = "Uploading...";
+    saveButton.disabled = true;
+    saveButton.textContent = "Uploading...";
 
-      try {
+    try {
+
         showMessage("Uploading PDF. Please wait...");
 
         const token = await user.getIdToken();
+
         const formData = new FormData();
+
         formData.append("file", file);
 
-        const response = await fetch(SUPABASE_FUNCTION_URL, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`
-          },
-          body: formData
-        });
+        const response = await fetch(
+            SUPABASE_FUNCTION_URL,
+            {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`
+                },
+                body: formData
+            }
+        );
 
         const result = await response.json();
 
         if (!response.ok || !result.success || !result.pdfLink) {
-          throw new Error(
-            result.error || `Upload failed (HTTP ${response.status}).`
-          );
+
+            throw new Error(
+                result.error ||
+                `Upload failed (HTTP ${response.status}).`
+            );
+
         }
 
         showMessage("PDF uploaded. Saving its details...");
 
         await addDoc(collection(db, "notes"), {
-          semester: document.getElementById("semester").value,
-          subject: document.getElementById("subject").value.trim(),
-          chapter: document.getElementById("chapter").value.trim(),
-          type: document.getElementById("type").value,
-          title: document.getElementById("title").value.trim(),
-          pdfLink: result.pdfLink,
-          storagePath: result.path,
-          createdAt: serverTimestamp()
+
+            semester:
+            document.getElementById("semester").value,
+
+            subject:
+            document.getElementById("subject").value.trim(),
+
+            chapter:
+            document.getElementById("chapter").value.trim(),
+
+            type:
+            document.getElementById("type").value,
+
+            title:
+            document.getElementById("title").value.trim(),
+
+            pdfLink: result.pdfLink,
+
+            storagePath: result.path,
+
+            createdAt: serverTimestamp()
+
         });
 
         noteForm.reset();
-        showMessage("PDF uploaded and content saved successfully!");
+
+        showMessage(
+            "PDF uploaded and content saved successfully!"
+        );
+
         await loadNotes();
 
-      } catch (error) {
+    } catch (error) {
+
         console.error("Content upload error:", error);
+
         showMessage(
-          "Could not save content: " + error.message,
-          true
+            "Could not save content: " + error.message,
+            true
         );
-      } finally {
+
+    } finally {
+
         saveButton.disabled = false;
-        saveButton.textContent = "Upload PDF and Save Content";
-      }
-    });
 
-    // Display saved content.
-    async function loadNotes() {
-      notesList.textContent = "Loading...";
+        saveButton.textContent =
+        "Upload PDF and Save Content";
 
-      try {
+    }
+
+});
+
+
+// SEND NOTIFICATION
+
+notificationForm.addEventListener(
+    "submit", async (event) => {
+
+        event.preventDefault();
+
+        const user = auth.currentUser;
+
+        if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL) {
+
+            showMessage(
+                "You are not authorized to send notifications.",
+                true
+            );
+
+            return;
+        }
+
+        const title =
+        document.getElementById("notificationTitle")
+            .value.trim();
+
+        const text =
+        document.getElementById("notificationMessage")
+            .value.trim();
+
+        const file =
+        document.getElementById("notificationPDF").files[0];
+
+        if (!title || !text) {
+
+            showMessage(
+                "Please enter a title and message.",
+                true
+            );
+
+            return;
+        }
+
+        if (file) {
+
+            if (
+                file.type !== "application/pdf" ||
+                !file.name.toLowerCase().endsWith(".pdf")
+            ) {
+
+                showMessage(
+                    "Please select a valid PDF file.",
+                    true
+                );
+
+                return;
+            }
+
+            if (
+                file.size === 0 ||
+                file.size > 50 * 1024 * 1024
+            ) {
+
+                showMessage(
+                    "The PDF must be smaller than 50 MB.",
+                    true
+                );
+
+                return;
+            }
+
+        }
+
+        notificationButton.disabled = true;
+
+        notificationButton.textContent = "Sending...";
+
+        try {
+
+            let pdfLink = "";
+            let storagePath = "";
+
+            if (file) {
+
+                showMessage("Uploading notification PDF...");
+
+                const token = await user.getIdToken();
+
+                const formData = new FormData();
+
+                formData.append("file", file);
+
+                const response = await fetch(
+                    SUPABASE_FUNCTION_URL,
+                    {
+                        method: "POST",
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        },
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                if (
+                    !response.ok ||
+                    !result.success ||
+                    !result.pdfLink
+                ) {
+
+                    throw new Error(
+                        result.error ||
+                        `Upload failed (HTTP ${response.status}).`
+                    );
+
+                }
+
+                pdfLink = result.pdfLink;
+
+                storagePath = result.path || "";
+
+            }
+
+            showMessage("Saving notification...");
+
+            await addDoc(
+                collection(db, "notifications"),
+                {
+
+                    title: title,
+
+                    message: text,
+
+                    pdfLink: pdfLink,
+
+                    storagePath: storagePath,
+
+                    createdAt: serverTimestamp()
+
+                }
+            );
+
+            notificationForm.reset();
+
+            showMessage(
+                "Notification sent successfully!"
+            );
+
+            await loadNotifications();
+
+        } catch (error) {
+
+            console.error(
+                "Notification error:",
+                error
+            );
+
+            showMessage(
+                "Could not send notification: " +
+                error.message,
+                true
+            );
+
+        } finally {
+
+            notificationButton.disabled = false;
+
+            notificationButton.textContent =
+            "Send Notification";
+
+        }
+
+    }
+);
+
+
+// LOAD SAVED NOTES
+
+async function loadNotes() {
+
+    notesList.textContent = "Loading...";
+
+    try {
+
         const notesQuery = query(
-          collection(db, "notes"),
-          orderBy("createdAt", "desc")
+            collection(db, "notes"),
+            orderBy("createdAt", "desc")
         );
 
         const snapshot = await getDocs(notesQuery);
+
         notesList.replaceChildren();
 
         if (snapshot.empty) {
-          notesList.textContent = "No content has been added yet.";
-          return;
+
+            notesList.textContent =
+            "No content has been added yet.";
+
+            return;
         }
 
         snapshot.forEach((documentSnapshot) => {
-          const item = documentSnapshot.data();
-          const div = document.createElement("div");
-          div.className = "note";
 
-          const heading = document.createElement("h3");
-          heading.textContent = item.title || "Untitled";
+            const item = documentSnapshot.data();
 
-          const details = document.createElement("p");
-          details.textContent =
-            `${item.semester || ""} · ${item.subject || ""} · ` +
-            `${item.chapter || ""} · ${item.type || ""}`;
+            const div = document.createElement("div");
 
-          const link = document.createElement("a");
-          link.href = item.pdfLink;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "Open PDF";
+            div.className = "note";
 
-          div.append(heading, details, link);
-          notesList.appendChild(div);
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+            item.title || "Untitled";
+
+            const details = document.createElement("p");
+
+            details.textContent =
+            `${item.semester || ""} · ` +
+            `${item.subject || ""} · ` +
+            `${item.chapter || ""} · ` +
+            `${item.type || ""}`;
+
+            const link = document.createElement("a");
+
+            link.href = item.pdfLink;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            link.textContent = "Open PDF";
+
+            div.append(heading, details, link);
+
+            notesList.appendChild(div);
+
         });
-      } catch (error) {
+
+    } catch (error) {
+
         console.error("Load notes error:", error);
+
         notesList.textContent =
-          "Could not load content: " + error.message;
-      }
+        "Could not load content: " + error.message;
+
     }
 
-    document.getElementById("refreshButton").addEventListener(
-      "click", loadNotes
-    );
+}
 
-    // Logout.
-    document.getElementById("logoutButton").addEventListener(
-      "click", async () => {
-        try {
-          await signOut(auth);
-          showMessage("You have logged out.");
-        } catch (error) {
-          showMessage("Logout failed: " + error.message, true);
+
+// LOAD NOTIFICATIONS
+
+async function loadNotifications() {
+
+    notificationList.textContent = "Loading...";
+
+    try {
+
+        const notificationsQuery = query(
+            collection(db, "notifications"),
+            orderBy("createdAt", "desc")
+        );
+
+        const snapshot =
+        await getDocs(notificationsQuery);
+
+        notificationList.replaceChildren();
+
+        if (snapshot.empty) {
+
+            notificationList.textContent =
+            "No notifications have been sent yet.";
+
+            return;
         }
-      }
-    );
-  </script>
+
+        snapshot.forEach((documentSnapshot) => {
+
+            const item = documentSnapshot.data();
+
+            const div = document.createElement("div");
+
+            div.className = "notification-item";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+            item.title || "Notification";
+
+            const messageText = document.createElement("p");
+
+            messageText.textContent =
+            item.message || "";
+
+            div.append(heading, messageText);
+
+            if (item.pdfLink) {
+
+                const link = document.createElement("a");
+
+                link.href = item.pdfLink;
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                link.textContent = "Open Attached PDF";
+
+                div.appendChild(link);
+
+            }
+
+            const deleteButton =
+            document.createElement("button");
+
+            deleteButton.className = "danger";
+
+            deleteButton.textContent =
+            "Delete Notification";
+
+            deleteButton.addEventListener(
+                "click", async () => {
+
+                    const confirmed = confirm(
+                        "Are you sure you want to delete this notification?"
+                    );
+
+                    if (!confirmed) return;
+
+                    try {
+
+                        await deleteDoc(
+                            doc(
+                                db,
+                                "notifications",
+                                documentSnapshot.id
+                            )
+                        );
+
+                        showMessage(
+                            "Notification deleted."
+                        );
+
+                        await loadNotifications();
+
+                    } catch (error) {
+
+                        showMessage(
+                            "Delete failed: " +
+                            error.message,
+                            true
+                        );
+
+                    }
+
+                }
+            );
+
+            div.appendChild(deleteButton);
+
+            notificationList.appendChild(div);
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Load notifications error:",
+            error
+        );
+
+        notificationList.textContent =
+        "Could not load notifications: " +
+        error.message;
+
+    }
+
+}
+
+
+// REFRESH BUTTONS
+
+document.getElementById("refreshButton").addEventListener(
+    "click", loadNotes
+);
+
+document.getElementById(
+    "refreshNotificationsButton"
+).addEventListener(
+    "click", loadNotifications
+);
+
+
+// LOGOUT
+
+document.getElementById("logoutButton").addEventListener(
+    "click", async () => {
+
+        try {
+
+            await signOut(auth);
+
+            showMessage("You have logged out.");
+
+        } catch (error) {
+
+            showMessage(
+                "Logout failed: " + error.message,
+                true
+            );
+
+        }
+
+    }
+);
+
+</script>
+
 </body>
 </html>
-
