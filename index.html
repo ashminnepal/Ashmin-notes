@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -386,18 +385,14 @@ body{
     color:#6b7280;
 }
 
-/* MESSAGE BOX */
+/* MESSAGE BOX FOR EVERYONE */
 
 .message-composer{
-    display:none;
+    display:block;
     padding:13px;
     background:white;
     border-top:1px solid #dbe3f0;
     flex-shrink:0;
-}
-
-.message-composer.show{
-    display:block;
 }
 
 .attachment-name{
@@ -878,7 +873,7 @@ body.dark-mode .composer-status{
             <div class="no-notifications">Loading messages...</div>
         </div>
 
-        <!-- MESSAGE BOX FOR ALL LOGGED-IN USERS -->
+        <!-- MESSAGE BOX FOR EVERYONE -->
 
         <form class="message-composer" id="messageComposer">
 
@@ -893,7 +888,7 @@ body.dark-mode .composer-status{
                     id="attachButton" title="Attach PDF">📎</button>
 
                 <textarea class="message-input" id="messageText"
-                    placeholder="Write a message..."></textarea>
+                    placeholder="Write a message..." maxlength="3000"></textarea>
 
                 <button class="send-button" id="sendMessageButton"
                     type="submit" title="Send">➤</button>
@@ -1128,18 +1123,16 @@ const authButtons = [
 
 const composer = document.getElementById("messageComposer");
 
-let authReady = false;
-
-/* SHOW MESSAGE BOX FOR ALL LOGGED-IN USERS */
+/* MESSAGE BOX IS ALWAYS AVAILABLE */
 
 function updateAdminComposer(user){
-    const canSend = !!user;
-
-    composer.classList.toggle("show",canSend);
-    composer.style.display = canSend ? "block" : "none";
+    composer.style.display = "block";
+    composer.classList.add("show");
 }
 
 /* LOGIN STATUS - ORIGINAL LOGIN SYSTEM */
+
+let authReady = false;
 
 function updateButtons(user){
     authButtons.forEach(button=>{
@@ -1322,7 +1315,7 @@ const attachmentName = document.getElementById("attachmentName");
 
 document.getElementById("attachButton").addEventListener("click",()=>{
     if(!auth.currentUser){
-        alert("Please log in before attaching a PDF.");
+        alert("Please log in before attaching a PDF. You can send text messages without logging in.");
         return;
     }
 
@@ -1349,17 +1342,10 @@ pdfInput.addEventListener("change",()=>{
     attachmentName.style.display = "block";
 });
 
-/* SEND MESSAGE - ALL LOGGED-IN USERS */
+/* SEND MESSAGE - EVERYONE CAN SEND TEXT */
 
 composer.addEventListener("submit",async event=>{
     event.preventDefault();
-
-    const user = auth.currentUser;
-
-    if(!user){
-        alert("Please log in before sending a message.");
-        return;
-    }
 
     const messageInput = document.getElementById("messageText");
     const sendButton = document.getElementById("sendMessageButton");
@@ -1370,6 +1356,12 @@ composer.addEventListener("submit",async event=>{
 
     if(!message && !file){
         status.textContent = "Write a message or attach a PDF.";
+        return;
+    }
+
+    // PDF upload still requires a logged-in user.
+    if(file && !auth.currentUser){
+        status.textContent = "Please log in to upload a PDF. You can send text without logging in.";
         return;
     }
 
@@ -1385,6 +1377,7 @@ composer.addEventListener("submit",async event=>{
                 throw new Error("Please select a PDF file.");
             }
 
+            const user = auth.currentUser;
             const token = await user.getIdToken();
 
             const formData = new FormData();
@@ -1412,6 +1405,10 @@ composer.addEventListener("submit",async event=>{
             pdfLink = result.pdfLink;
             storagePath = result.path || "";
         }
+
+        // Save the message to Firestore.
+        // This works for logged-in and logged-out visitors,
+        // provided the Firestore Rules allow public creation.
 
         await addDoc(collection(db,"notifications"),{
             title:"",
@@ -1445,4 +1442,3 @@ composer.addEventListener("submit",async event=>{
 
 </body>
 </html>
-
