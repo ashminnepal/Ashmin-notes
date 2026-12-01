@@ -74,7 +74,6 @@ body{
     align-items:center;
     gap:12px;
     padding:12px 18px;
-    transition:0.3s;
 }
 
 .search-box span{
@@ -116,7 +115,6 @@ body{
     align-items:center;
     justify-content:center;
     cursor:pointer;
-    transition:0.2s;
     font-size:18px;
     border:none;
     text-decoration:none;
@@ -136,12 +134,6 @@ body{
     font-size:14px;
     font-weight:600;
     cursor:pointer;
-    white-space:nowrap;
-    transition:0.2s;
-}
-
-.auth-btn:hover{
-    background:#083c91;
 }
 
 .auth-btn:disabled{
@@ -161,10 +153,9 @@ body{
 .sidebar{
     width:230px;
     flex-shrink:0;
-    background:#ffffff;
+    background:white;
     padding:22px 18px;
     box-shadow:2px 0 10px rgba(0,0,0,0.05);
-    transition:0.3s;
 }
 
 .sidebar .menu{
@@ -177,7 +168,6 @@ body{
     padding:13px 15px;
     border-radius:12px;
     cursor:pointer;
-    transition:0.2s;
     font-weight:500;
 }
 
@@ -227,7 +217,6 @@ body{
     color:#111827;
     font-weight:700;
     cursor:pointer;
-    transition:0.2s;
 }
 
 .semester-buttons button:hover{
@@ -259,8 +248,8 @@ body{
     padding:22px;
     box-shadow:0 6px 18px rgba(0,0,0,0.08);
     border-left:6px solid #0b4db8;
-    transition:0.2s;
     cursor:pointer;
+    transition:0.2s;
 }
 
 .chapter-card:hover{
@@ -281,7 +270,7 @@ body{
     line-height:1.4;
 }
 
-/* NOTIFICATION PANEL */
+/* MESSENGER STYLE NOTIFICATIONS */
 
 .notification-overlay{
     display:none;
@@ -303,10 +292,11 @@ body{
     color:#111827;
     width:100%;
     max-width:550px;
-    max-height:85vh;
-    overflow-y:auto;
+    height: min(680px,85vh);
     border-radius:20px;
-    padding:22px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
     box-shadow:0 10px 40px rgba(0,0,0,0.25);
 }
 
@@ -314,13 +304,14 @@ body{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:10px;
-    margin-bottom:20px;
+    padding:17px 20px;
+    border-bottom:1px solid #dbe3f0;
+    flex-shrink:0;
 }
 
 .notification-header h2{
     color:#0b4db8;
-    font-size:22px;
+    font-size:21px;
 }
 
 .notification-close{
@@ -334,18 +325,29 @@ body{
     color:#111827;
 }
 
+.notification-list{
+    flex:1;
+    overflow-y:auto;
+    padding:18px;
+    background:#f4f7fb;
+}
+
 .notification-item{
-    padding:16px;
-    border:1px solid #dbe3f0;
-    border-radius:14px;
+    max-width:85%;
+    width:fit-content;
+    padding:12px 15px;
+    border-radius:16px 16px 16px 4px;
     margin-bottom:14px;
-    background:#f8fbff;
+    background:white;
+    border:1px solid #e2e8f0;
+    overflow-wrap:anywhere;
+    box-shadow:0 2px 5px rgba(0,0,0,0.04);
 }
 
 .notification-item h3{
-    font-size:17px;
-    margin-bottom:8px;
     color:#0b4db8;
+    font-size:15px;
+    margin-bottom:7px;
 }
 
 .notification-message{
@@ -353,25 +355,24 @@ body{
     line-height:1.6;
     white-space:pre-wrap;
     overflow-wrap:anywhere;
-    margin-bottom:10px;
 }
 
 .notification-date{
-    font-size:12px;
+    font-size:11px;
     color:#6b7280;
-    margin-bottom:12px;
+    margin-top:8px;
 }
 
 .notification-pdf{
     display:inline-block;
     background:#0b4db8;
     color:white;
-    padding:10px 14px;
+    padding:9px 12px;
     border-radius:9px;
     text-decoration:none;
-    font-size:14px;
+    font-size:13px;
     font-weight:600;
-    margin-top:5px;
+    margin-top:10px;
 }
 
 .notification-pdf:hover{
@@ -381,6 +382,84 @@ body{
 .no-notifications{
     text-align:center;
     padding:30px 15px;
+    color:#6b7280;
+}
+
+/* ADMIN MESSAGE COMPOSER */
+
+.message-composer{
+    display:none;
+    padding:13px;
+    background:white;
+    border-top:1px solid #dbe3f0;
+    flex-shrink:0;
+}
+
+.message-composer.show{
+    display:block;
+}
+
+.attachment-name{
+    display:none;
+    font-size:12px;
+    color:#0b4db8;
+    margin-bottom:8px;
+    overflow-wrap:anywhere;
+}
+
+.composer-row{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.message-input{
+    flex:1;
+    min-width:0;
+    border:1px solid #dbe3f0;
+    border-radius:22px;
+    padding:12px 15px;
+    outline:none;
+    font-size:14px;
+    resize:none;
+    height:44px;
+    max-height:100px;
+    background:#f4f7fb;
+    color:#111827;
+}
+
+.attach-button{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:#e8f0fe;
+    color:#0b4db8;
+    cursor:pointer;
+    font-size:20px;
+    flex-shrink:0;
+}
+
+.send-button{
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:50%;
+    background:#0b4db8;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+    flex-shrink:0;
+}
+
+.send-button:disabled{
+    opacity:0.6;
+    cursor:wait;
+}
+
+.composer-status{
+    font-size:12px;
+    margin-top:7px;
     color:#6b7280;
 }
 
@@ -472,11 +551,13 @@ body.dark-mode .chapter-name{
     color:#f9fafb;
 }
 
-/* DARK MODE NOTIFICATIONS */
-
 body.dark-mode .notification-panel{
     background:#1f2937;
     color:#f9fafb;
+}
+
+body.dark-mode .notification-header{
+    border-color:#374151;
 }
 
 body.dark-mode .notification-header h2{
@@ -488,9 +569,14 @@ body.dark-mode .notification-close{
     color:white;
 }
 
+body.dark-mode .notification-list{
+    background:#111827;
+}
+
 body.dark-mode .notification-item{
     background:#273449;
     border-color:#374151;
+    color:white;
 }
 
 body.dark-mode .notification-item h3{
@@ -502,6 +588,25 @@ body.dark-mode .notification-date{
 }
 
 body.dark-mode .no-notifications{
+    color:#9ca3af;
+}
+
+body.dark-mode .message-composer{
+    background:#1f2937;
+    border-color:#374151;
+}
+
+body.dark-mode .message-input{
+    background:#374151;
+    color:white;
+    border-color:#4b5563;
+}
+
+body.dark-mode .message-input::placeholder{
+    color:#9ca3af;
+}
+
+body.dark-mode .composer-status{
     color:#9ca3af;
 }
 
@@ -526,7 +631,6 @@ body.dark-mode .no-notifications{
 }
 
 @media(max-width:700px){
-
     .header{
         display:grid;
         grid-template-columns:auto minmax(0,1fr) auto;
@@ -544,7 +648,6 @@ body.dark-mode .no-notifications{
         width:38px;
         height:38px;
         font-size:21px;
-        flex-shrink:0;
     }
 
     .logo-text h1{
@@ -556,7 +659,6 @@ body.dark-mode .no-notifications{
     }
 
     .search-box{
-        order:initial;
         width:100%;
         min-width:0;
         max-width:none;
@@ -574,7 +676,6 @@ body.dark-mode .no-notifications{
     }
 
     .actions{
-        display:flex;
         justify-content:flex-end;
         gap:0;
         min-width:0;
@@ -587,7 +688,6 @@ body.dark-mode .no-notifications{
 
     .actions > a{
         display:block;
-        flex-shrink:0;
     }
 
     .profile{
@@ -606,7 +706,7 @@ body.dark-mode .no-notifications{
         justify-content:space-around;
         gap:6px;
         padding:9px 8px;
-        padding-bottom:max(9px, env(safe-area-inset-bottom));
+        padding-bottom:max(9px,env(safe-area-inset-bottom));
         background:#F7FBFF;
         border-top:1px solid #dbe3f0;
         box-shadow:0 -3px 12px rgba(0,0,0,0.08);
@@ -615,7 +715,6 @@ body.dark-mode .no-notifications{
     .mobile-bottom-nav .icon{
         width:40px;
         height:40px;
-        flex-shrink:0;
         font-size:18px;
         background:#f4f7fb;
     }
@@ -637,10 +736,6 @@ body.dark-mode .no-notifications{
         color:white;
     }
 
-    body.dark-mode .mobile-bottom-nav .icon:hover{
-        background:#4b5563;
-    }
-
     .main{
         padding:18px;
         padding-bottom:95px;
@@ -648,6 +743,17 @@ body.dark-mode .no-notifications{
 
     .semester-section{
         padding:18px;
+    }
+
+    .notification-overlay{
+        padding:0;
+    }
+
+    .notification-panel{
+        width:100%;
+        height:100%;
+        max-height:100%;
+        border-radius:0;
     }
 }
 
@@ -716,10 +822,8 @@ body.dark-mode .no-notifications{
 <body>
 
 <div class="header">
-
     <div class="logo">
         <div class="logo-icon">📘</div>
-
         <div class="logo-text">
             <h1>My BITM</h1>
             <span>Notes</span>
@@ -728,114 +832,89 @@ body.dark-mode .no-notifications{
 
     <div class="search-box">
         <span>🔍</span>
-        <input
-            type="text"
-            placeholder="Search for chapters, subjects, or keywords..."
-        >
+        <input type="text" placeholder="Search for chapters, subjects, or keywords...">
     </div>
 
     <div class="actions">
-
-        <button
-            id="authBtn"
-            class="auth-btn"
-            type="button"
-            onclick="handleAuthClick()"
-            disabled
-        >Checking...</button>
+        <button id="authBtn" class="auth-btn" type="button"
+            onclick="handleAuthClick()" disabled>Checking...</button>
 
         <a href="profile.html">
-            <img
-                src="profile.jpg"
-                class="profile"
-                alt="Profile"
-            >
+            <img src="profile.jpg" class="profile" alt="Profile">
         </a>
 
-        <button
-            class="icon"
-            title="Notifications"
-            onclick="openNotifications()"
-            type="button"
-        >🔔</button>
+        <button class="icon" title="Notifications"
+            onclick="openNotifications()" type="button">🔔</button>
 
-        <div
-            class="icon"
-            onclick="toggleDarkMode()"
-            id="darkButton"
-            title="Dark Mode"
-        >🌙</div>
+        <div class="icon" onclick="toggleDarkMode()"
+            id="darkButton" title="Dark Mode">🌙</div>
 
-        <div class="icon" title="Settings">
-            ⚙️
-        </div>
-
+        <div class="icon" title="Settings">⚙️</div>
     </div>
 </div>
 
 <div class="mobile-bottom-nav">
+    <button class="icon" title="Notifications"
+        onclick="openNotifications()" type="button">🔔</button>
 
-    <button
-        class="icon"
-        title="Notifications"
-        onclick="openNotifications()"
-        type="button"
-    >🔔</button>
+    <div class="icon" title="Settings">⚙️</div>
 
-    <div class="icon" title="Settings">
-        ⚙️
-    </div>
+    <button id="mobileAuthBtn" class="auth-btn"
+        type="button" onclick="handleAuthClick()" disabled>Checking...</button>
 
-    <button
-        id="mobileAuthBtn"
-        class="auth-btn"
-        type="button"
-        onclick="handleAuthClick()"
-        disabled
-    >Checking...</button>
-
-    <div
-        class="icon"
-        onclick="toggleDarkMode()"
-        id="mobileDarkButton"
-        title="Dark Mode"
-    >🌙</div>
-
+    <div class="icon" onclick="toggleDarkMode()"
+        id="mobileDarkButton" title="Dark Mode">🌙</div>
 </div>
 
-<!-- NOTIFICATION POPUP -->
+<!-- MESSENGER STYLE NOTIFICATION WINDOW -->
 
-<div
-    class="notification-overlay"
-    id="notificationOverlay"
-    onclick="closeNotifications(event)"
->
-    <div
-        class="notification-panel"
-        onclick="event.stopPropagation()"
-    >
+<div class="notification-overlay" id="notificationOverlay"
+    onclick="closeNotifications(event)">
+
+    <div class="notification-panel" onclick="event.stopPropagation()">
 
         <div class="notification-header">
-            <h2>🔔 Notifications</h2>
+            <h2>🔔 Messages</h2>
 
-            <button
-                class="notification-close"
-                onclick="closeNotifications()"
-                type="button"
-            >✕</button>
+            <button class="notification-close"
+                onclick="closeNotifications()" type="button">✕</button>
         </div>
 
-        <div id="notificationList">
-            <div class="no-notifications">
-                Loading notifications...
+        <div class="notification-list" id="notificationList">
+            <div class="no-notifications">Loading messages...</div>
+        </div>
+
+        <!-- ADMIN ONLY MESSAGE BOX -->
+
+        <form class="message-composer" id="messageComposer">
+
+            <div class="attachment-name" id="attachmentName"></div>
+
+            <div class="composer-row">
+
+                <input type="file" id="messagePDF"
+                    accept="application/pdf" hidden>
+
+                <button class="attach-button" type="button"
+                    onclick="document.getElementById('messagePDF').click()"
+                    title="Attach PDF">📎</button>
+
+                <textarea class="message-input" id="messageText"
+                    placeholder="Write a message..." required></textarea>
+
+                <button class="send-button" id="sendMessageButton"
+                    type="submit" title="Send">➤</button>
+
             </div>
-        </div>
+
+            <div class="composer-status" id="composerStatus"></div>
+
+        </form>
 
     </div>
 </div>
 
 <div class="container">
-
     <div class="sidebar">
         <div class="menu">
             <div class="item active">🏠 My BITM</div>
@@ -847,42 +926,6 @@ body.dark-mode .no-notifications{
     </div>
 
     <div class="main">
-        <!-- ADMIN SEND NOTIFICATION -->
-
-<div class="admin-notification-section" id="adminNotificationSection">
-
-    <h2>📢 Send Notification</h2>
-
-    <form id="notificationForm">
-
-        <input
-            type="text"
-            id="notificationTitle"
-            placeholder="Notification title"
-            required
-        >
-
-        <textarea
-            id="notificationMessage"
-            placeholder="Write your notification message..."
-            required
-        ></textarea>
-
-        <input
-            type="file"
-            id="notificationPDF"
-            accept="application/pdf"
-        >
-
-        <button type="submit" id="sendNotificationButton">
-            Send Notification
-        </button>
-
-        <div id="notificationStatus"></div>
-
-    </form>
-
-</div>
 
         <div class="semester-section">
             <h2>Select Semester</h2>
@@ -904,7 +947,6 @@ body.dark-mode .no-notifications{
         </div>
 
         <div class="chapter-grid" id="chapters"></div>
-
     </div>
 </div>
 
@@ -917,7 +959,6 @@ const semesters = {
         "Foundation OF Business Management",
         "Basic Mathematics"
     ],
-
     2:[
         "Digital Logic",
         "Java Programming",
@@ -925,7 +966,6 @@ const semesters = {
         "Business Communication",
         "OBHRM"
     ],
-
     3:[
         "Microprocessor And Computer Architecture",
         "Web Technology 1",
@@ -933,7 +973,6 @@ const semesters = {
         "Financial Accounting",
         "Business Statistics"
     ],
-
     4:[
         "Web Technology",
         "Database Management System",
@@ -942,7 +981,6 @@ const semesters = {
         "Economics For Business",
         "Cost And Management Accounting"
     ],
-
     5:[
         "Software Design And Development",
         "Programming With Python",
@@ -950,7 +988,6 @@ const semesters = {
         "Fundamentals Of Marketing",
         "Artificial Intelligence"
     ],
-
     6:[
         "Business Information System",
         "IT Ethics And Cybersecurity",
@@ -958,22 +995,18 @@ const semesters = {
         "Business Environment",
         "Business Research Method"
     ],
-
     7:[
         "E-commerce And Internet Marketing",
         "Sociology For Business Management",
         "Operations Management",
         "Strategic Management"
     ],
-
     8:[
         "IT Entrepreneurship And Management",
         "Business Intelligence",
         "Digital Economy"
     ]
 };
-
-/* SHOW SEMESTER */
 
 function showSemester(sem,btn,updateUrl=true){
     document.querySelectorAll(".semester-buttons button")
@@ -983,26 +1016,26 @@ function showSemester(sem,btn,updateUrl=true){
         `.semester-buttons button:nth-child(${sem})`
     );
 
-    if (semesterButton) semesterButton.classList.add("active");
+    if(semesterButton) semesterButton.classList.add("active");
 
     document.getElementById("title").innerText =
         `Semester ${sem} Subjects`;
 
-    const container=document.getElementById("chapters");
-    container.innerHTML="";
+    const container = document.getElementById("chapters");
+    container.innerHTML = "";
 
     semesters[sem].forEach((subject,index)=>{
-        const card=document.createElement("div");
-        card.className="chapter-card";
-        card.onclick=()=>openSubject(sem,index);
+        const card = document.createElement("div");
+        card.className = "chapter-card";
+        card.onclick = ()=>openSubject(sem,index);
 
-        const number=document.createElement("div");
-        number.className="chapter-number";
-        number.textContent=`Subject ${index+1}`;
+        const number = document.createElement("div");
+        number.className = "chapter-number";
+        number.textContent = `Subject ${index+1}`;
 
-        const name=document.createElement("div");
-        name.className="chapter-name";
-        name.textContent=subject;
+        const name = document.createElement("div");
+        name.className = "chapter-name";
+        name.textContent = subject;
 
         card.append(number,name);
         container.appendChild(card);
@@ -1015,29 +1048,24 @@ function showSemester(sem,btn,updateUrl=true){
     }
 }
 
-/* OPEN SUBJECT */
-
 function openSubject(sem,index){
     window.location.href =
         `subject.html?semester=${sem}&subject=${index}`;
 }
 
-/* RESTORE SEMESTER */
-
 window.addEventListener("DOMContentLoaded",function(){
-    const savedSemester = new URLSearchParams(window.location.search).get("semester");
+    const savedSemester =
+        new URLSearchParams(window.location.search).get("semester");
 
     if(savedSemester && semesters[savedSemester]){
         showSemester(Number(savedSemester),null,false);
     }
 });
 
-/* DARK MODE */
-
 function toggleDarkMode(){
     document.body.classList.toggle("dark-mode");
 
-    const enabled=document.body.classList.contains("dark-mode");
+    const enabled = document.body.classList.contains("dark-mode");
 
     localStorage.setItem(
         "darkMode",
@@ -1058,8 +1086,7 @@ function updateDarkIcons(){
 }
 
 window.addEventListener("DOMContentLoaded",function(){
-    const enabled =
-        localStorage.getItem("darkMode")==="enabled";
+    const enabled = localStorage.getItem("darkMode")==="enabled";
 
     document.body.classList.toggle("dark-mode",enabled);
     updateDarkIcons();
@@ -1067,7 +1094,7 @@ window.addEventListener("DOMContentLoaded",function(){
 </script>
 
 <script type="module">
-import { initializeApp, getApps, getApp }
+import {initializeApp,getApps,getApp}
     from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 
 import {
@@ -1079,7 +1106,9 @@ import {
 import {
     getFirestore,
     collection,
-    getDocs
+    getDocs,
+    addDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1092,12 +1121,14 @@ const firebaseConfig = {
     measurementId: "G-RYR93GQ15R"
 };
 
-const app = getApps().length
-    ? getApp()
-    : initializeApp(firebaseConfig);
-
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+const ADMIN_EMAIL = "ashminnepal21@gmail.com";
+
+const SUPABASE_FUNCTION_URL =
+    "https://alwoegbhtotladrtaouk.supabase.co/functions/v1/upload-pdf";
 
 const authButtons = [
     document.getElementById("authBtn"),
@@ -1105,68 +1136,58 @@ const authButtons = [
 ];
 
 let authReady = false;
+let isAdmin = false;
 
-function updateButtons(user) {
-    authButtons.forEach(button => {
-        if (!button) return;
-
+function updateButtons(user){
+    authButtons.forEach(button=>{
+        if(!button) return;
         button.textContent = user ? "Logout" : "Login";
         button.disabled = false;
     });
 }
 
-onAuthStateChanged(auth, user => {
+onAuthStateChanged(auth,user=>{
     authReady = true;
     updateButtons(user);
 
-    console.log(
-        "Firebase login state:",
-        user ? user.email : "Not logged in"
-    );
+    isAdmin = !!user && user.email === ADMIN_EMAIL;
+
+    const composer = document.getElementById("messageComposer");
+    composer.classList.toggle("show",isAdmin);
 });
 
-window.handleAuthClick = async function() {
-    if (!authReady) return;
+window.handleAuthClick = async function(){
+    if(!authReady) return;
 
-    authButtons.forEach(button => {
-        if (button) button.disabled = true;
+    authButtons.forEach(button=>{
+        if(button) button.disabled = true;
     });
 
-    try {
-        if (auth.currentUser) {
+    try{
+        if(auth.currentUser){
             await signOut(auth);
-
             updateButtons(null);
-
             window.location.href = "login.html";
-        } else {
+        }else{
             window.location.href = "login.html";
         }
-    } catch (error) {
-        console.error("Login/logout error:", error);
+    }catch(error){
+        console.error("Login/logout error:",error);
         alert("Unable to log out. Please try again.");
         updateButtons(auth.currentUser);
     }
 };
 
-/* NOTIFICATIONS */
+/* NOTIFICATION DATE */
 
 function getNotificationDate(notification){
     const value = notification.createdAt || notification.date;
 
     if(!value) return null;
 
-    if(typeof value.toDate === "function"){
-        return value.toDate();
-    }
-
-    if(value instanceof Date){
-        return value;
-    }
-
-    if(typeof value === "number"){
-        return new Date(value);
-    }
+    if(typeof value.toDate === "function") return value.toDate();
+    if(value instanceof Date) return value;
+    if(typeof value === "number") return new Date(value);
 
     if(typeof value === "string"){
         const date = new Date(value);
@@ -1185,24 +1206,18 @@ function escapeHTML(value){
         .replace(/'/g,"&#039;");
 }
 
-window.openNotifications = async function(){
-    const overlay = document.getElementById("notificationOverlay");
+/* LOAD MESSAGES */
+
+async function loadNotifications(){
     const list = document.getElementById("notificationList");
 
-    overlay.classList.add("show");
-
-    list.innerHTML = `
-        <div class="no-notifications">
-            Loading notifications...
-        </div>
-    `;
+    list.innerHTML =
+        '<div class="no-notifications">Loading messages...</div>';
 
     try{
-        const snapshot = await getDocs(
-            collection(db,"notifications")
-        );
+        const snapshot = await getDocs(collection(db,"notifications"));
 
-        const notifications = snapshot.docs.map(doc => ({
+        const notifications = snapshot.docs.map(doc=>({
             id:doc.id,
             ...doc.data()
         }));
@@ -1211,16 +1226,13 @@ window.openNotifications = async function(){
             const dateA = getNotificationDate(a);
             const dateB = getNotificationDate(b);
 
-            return (dateB ? dateB.getTime() : 0) -
-                   (dateA ? dateA.getTime() : 0);
+            return (dateA ? dateA.getTime() : 0) -
+                   (dateB ? dateB.getTime() : 0);
         });
 
         if(notifications.length === 0){
-            list.innerHTML = `
-                <div class="no-notifications">
-                    <p>No notifications yet.</p>
-                </div>
-            `;
+            list.innerHTML =
+                '<div class="no-notifications">No messages yet.</div>';
             return;
         }
 
@@ -1230,87 +1242,191 @@ window.openNotifications = async function(){
             const item = document.createElement("div");
             item.className = "notification-item";
 
-            const title = escapeHTML(
-                notification.title || "Notification"
-            );
+            const title = notification.title
+                ? `<h3>${escapeHTML(notification.title)}</h3>`
+                : "";
 
-            const message = escapeHTML(
-                notification.message || ""
-            );
-
+            const message = escapeHTML(notification.message || "");
             const date = getNotificationDate(notification);
 
             const dateText = date
-                ? date.toLocaleString()
+                ? escapeHTML(date.toLocaleString())
                 : "";
 
-            let pdfLink = notification.pdfLink || "";
+            const pdfLink =
+                notification.pdfLink || notification.pdfUrl || "";
 
-            if(!pdfLink && notification.pdfUrl){
-                pdfLink = notification.pdfUrl;
-            }
-
-            let pdfHTML = "";
-
-            if(pdfLink){
-                pdfHTML = `
-                    <a
-                        class="notification-pdf"
-                        href="${escapeHTML(pdfLink)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        📄 Open PDF
-                    </a>
-                `;
-            }
+            const pdfHTML = pdfLink
+                ? `<a class="notification-pdf"
+                     href="${escapeHTML(pdfLink)}"
+                     target="_blank"
+                     rel="noopener noreferrer">📄 Open PDF</a>`
+                : "";
 
             item.innerHTML = `
-                <h3>${title}</h3>
-
-                <div class="notification-message">
-                    ${message}
-                </div>
-
-                ${dateText ? `
-                    <div class="notification-date">
-                        ${escapeHTML(dateText)}
-                    </div>
-                ` : ""}
-
+                ${title}
+                <div class="notification-message">${message}</div>
                 ${pdfHTML}
+                ${dateText
+                    ? `<div class="notification-date">${dateText}</div>`
+                    : ""}
             `;
 
             list.appendChild(item);
         });
 
+        list.scrollTop = list.scrollHeight;
+
     }catch(error){
         console.error("Notification loading error:",error);
 
-        list.innerHTML = `
-            <div class="no-notifications">
-                <p>Unable to load notifications.</p>
-                <p>Please try again later.</p>
-            </div>
-        `;
+        list.innerHTML =
+            '<div class="no-notifications">Unable to load messages. Please try again.</div>';
     }
+}
+
+/* OPEN AND CLOSE MESSAGES */
+
+window.openNotifications = async function(){
+    document.getElementById("notificationOverlay")
+        .classList.add("show");
+
+    await loadNotifications();
+
+    document.getElementById("notificationList").scrollTop =
+        document.getElementById("notificationList").scrollHeight;
 };
 
 window.closeNotifications = function(event){
-    if(event && event.target !== event.currentTarget){
-        return;
-    }
+    if(event && event.target !== event.currentTarget) return;
 
     document.getElementById("notificationOverlay")
         .classList.remove("show");
 };
 
-/* CLOSE WITH ESCAPE KEY */
-
-document.addEventListener("keydown",function(event){
+document.addEventListener("keydown",event=>{
     if(event.key === "Escape"){
         document.getElementById("notificationOverlay")
             .classList.remove("show");
+    }
+});
+
+/* PDF ATTACHMENT PREVIEW */
+
+const pdfInput = document.getElementById("messagePDF");
+const attachmentName = document.getElementById("attachmentName");
+
+pdfInput.addEventListener("change",()=>{
+    const file = pdfInput.files[0];
+
+    if(!file){
+        attachmentName.style.display = "none";
+        attachmentName.textContent = "";
+        return;
+    }
+
+    if(file.type !== "application/pdf"){
+        alert("Please select a PDF file.");
+        pdfInput.value = "";
+        attachmentName.style.display = "none";
+        return;
+    }
+
+    attachmentName.textContent = "📎 " + file.name;
+    attachmentName.style.display = "block";
+});
+
+/* SEND ADMIN MESSAGE */
+
+document.getElementById("messageComposer")
+.addEventListener("submit",async event=>{
+    event.preventDefault();
+
+    const user = auth.currentUser;
+
+    if(!user || user.email !== ADMIN_EMAIL){
+        alert("Only the Admin can send messages.");
+        return;
+    }
+
+    const messageInput = document.getElementById("messageText");
+    const sendButton = document.getElementById("sendMessageButton");
+    const status = document.getElementById("composerStatus");
+
+    const message = messageInput.value.trim();
+    const file = pdfInput.files[0];
+
+    if(!message && !file){
+        status.textContent = "Write a message or attach a PDF.";
+        return;
+    }
+
+    sendButton.disabled = true;
+    status.textContent = "Sending...";
+
+    try{
+        let pdfLink = "";
+        let storagePath = "";
+
+        if(file){
+            if(file.type !== "application/pdf"){
+                throw new Error("Please select a PDF file.");
+            }
+
+            const token = await user.getIdToken();
+
+            const formData = new FormData();
+            formData.append("file",file);
+
+            const response = await fetch(
+                SUPABASE_FUNCTION_URL,
+                {
+                    method:"POST",
+                    headers:{
+                        Authorization:`Bearer ${token}`
+                    },
+                    body:formData
+                }
+            );
+
+            const result = await response.json();
+
+            if(!response.ok || !result.success || !result.pdfLink){
+                throw new Error(
+                    result.message || "PDF upload failed."
+                );
+            }
+
+            pdfLink = result.pdfLink;
+            storagePath = result.path || "";
+        }
+
+        await addDoc(collection(db,"notifications"),{
+            title:"",
+            message:message,
+            pdfLink:pdfLink,
+            storagePath:storagePath,
+            createdAt:serverTimestamp()
+        });
+
+        messageInput.value = "";
+        pdfInput.value = "";
+        attachmentName.textContent = "";
+        attachmentName.style.display = "none";
+
+        status.textContent = "Message sent!";
+
+        await loadNotifications();
+
+        setTimeout(()=>{
+            status.textContent = "";
+        },2500);
+
+    }catch(error){
+        console.error("Send message error:",error);
+        status.textContent = "Failed: " + error.message;
+    }finally{
+        sendButton.disabled = false;
     }
 });
 </script>
