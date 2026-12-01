@@ -386,7 +386,7 @@ body{
     color:#6b7280;
 }
 
-/* ADMIN MESSAGE BOX */
+/* MESSAGE BOX */
 
 .message-composer{
     display:none;
@@ -878,7 +878,7 @@ body.dark-mode .composer-status{
             <div class="no-notifications">Loading messages...</div>
         </div>
 
-        <!-- ADMIN MESSAGE BOX -->
+        <!-- MESSAGE BOX FOR ALL LOGGED-IN USERS -->
 
         <form class="message-composer" id="messageComposer">
 
@@ -1105,7 +1105,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDi2MagVoXj6STUHR8tCAp53rUofsTN2M",
+    apiKey: "AIzaSyDi2MagVoXj6STUHR8gTCAp53rUofsTN2M",
     authDomain: "my-bitm-notes.firebaseapp.com",
     projectId: "my-bitm-notes",
     storageBucket: "my-bitm-notes.firebasestorage.app",
@@ -1118,8 +1118,6 @@ const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const ADMIN_EMAIL = "ashminnepal21@gmail.com";
-
 const SUPABASE_FUNCTION_URL =
     "https://alwoegbhtotladrtaouk.supabase.co/functions/v1/upload-pdf";
 
@@ -1131,19 +1129,17 @@ const authButtons = [
 const composer = document.getElementById("messageComposer");
 
 let authReady = false;
-let isAdmin = false;
 
-/* SHOW OR HIDE ADMIN MESSAGE BOX */
+/* SHOW MESSAGE BOX FOR ALL LOGGED-IN USERS */
 
 function updateAdminComposer(user){
-    isAdmin = !!user &&
-        (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const canSend = !!user;
 
-    composer.classList.toggle("show",isAdmin);
-    composer.style.display = isAdmin ? "block" : "none";
+    composer.classList.toggle("show",canSend);
+    composer.style.display = canSend ? "block" : "none";
 }
 
-/* LOGIN STATUS */
+/* LOGIN STATUS - ORIGINAL LOGIN SYSTEM */
 
 function updateButtons(user){
     authButtons.forEach(button=>{
@@ -1325,6 +1321,11 @@ const pdfInput = document.getElementById("messagePDF");
 const attachmentName = document.getElementById("attachmentName");
 
 document.getElementById("attachButton").addEventListener("click",()=>{
+    if(!auth.currentUser){
+        alert("Please log in before attaching a PDF.");
+        return;
+    }
+
     pdfInput.click();
 });
 
@@ -1348,16 +1349,15 @@ pdfInput.addEventListener("change",()=>{
     attachmentName.style.display = "block";
 });
 
-/* SEND ADMIN MESSAGE */
+/* SEND MESSAGE - ALL LOGGED-IN USERS */
 
 composer.addEventListener("submit",async event=>{
     event.preventDefault();
 
     const user = auth.currentUser;
 
-    if(!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()){
-        alert("Only the Admin can send messages.");
-        updateAdminComposer(user);
+    if(!user){
+        alert("Please log in before sending a message.");
         return;
     }
 
