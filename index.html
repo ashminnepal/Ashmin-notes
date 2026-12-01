@@ -847,6 +847,42 @@ body.dark-mode .no-notifications{
     </div>
 
     <div class="main">
+        <!-- ADMIN SEND NOTIFICATION -->
+
+<div class="admin-notification-section" id="adminNotificationSection">
+
+    <h2>📢 Send Notification</h2>
+
+    <form id="notificationForm">
+
+        <input
+            type="text"
+            id="notificationTitle"
+            placeholder="Notification title"
+            required
+        >
+
+        <textarea
+            id="notificationMessage"
+            placeholder="Write your notification message..."
+            required
+        ></textarea>
+
+        <input
+            type="file"
+            id="notificationPDF"
+            accept="application/pdf"
+        >
+
+        <button type="submit" id="sendNotificationButton">
+            Send Notification
+        </button>
+
+        <div id="notificationStatus"></div>
+
+    </form>
+
+</div>
 
         <div class="semester-section">
             <h2>Select Semester</h2>
