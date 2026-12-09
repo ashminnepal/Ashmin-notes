@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question Hub - My BITM Notes</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#111827;
+    padding:25px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+h1{
+    color:#0b4db8;
+    font-size:25px;
+}
+
+.back-button{
+    background:#0b4db8;
+    color:white;
+    padding:10px 15px;
+    border-radius:9px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.semester-section{
+    background:#0b4db8;
+    padding:22px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.semester-section h2{
+    color:white;
+    margin-bottom:15px;
+}
+
+.semester-buttons{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;
+}
+
+.semester-buttons button{
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#111827;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.semester-buttons button.active{
+    background:#dbeafe;
+    color:#0b4db8;
+}
+
+.subject-title{
+    color:#0b4db8;
+    font-size:22px;
+    margin-bottom:18px;
+}
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+}
+
+.subject-card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    border-left:5px solid #0b4db8;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.subject-card h3{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.subject-card p{
+    color:#0b4db8;
+    font-weight:600;
+}
+
+@media(max-width:600px){
+    body{
+        padding:15px;
+    }
+
+    .header{
+        gap:12px;
+        align-items:flex-start;
+    }
+
+    h1{
+        font-size:21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>📝 Question Hub</h1>
+    <a class="back-button" href="index.html">← Back</a>
+</div>
+
+<div class="semester-section">
+    <h2>Select Semester</h2>
+
+    <div class="semester-buttons">
+        <button onclick="showSemester(1,this)">Semester 1</button>
+        <button onclick="showSemester(2,this)">Semester 2</button>
+        <button onclick="showSemester(3,this)">Semester 3</button>
+        <button onclick="showSemester(4,this)">Semester 4</button>
+        <button onclick="showSemester(5,this)">Semester 5</button>
+        <button onclick="showSemester(6,this)">Semester 6</button>
+        <button onclick="showSemester(7,this)">Semester 7</button>
+        <button onclick="showSemester(8,this)">Semester 8</button>
+    </div>
+</div>
+
+<h2 class="subject-title" id="subjectTitle">
+    Click a semester to view its subjects
+</h2>
+
+<div class="subject-grid" id="subjects"></div>
+
+<script>
+const semesters = {
+    1:[
+        "Foundation of Information Technology",
+        "C Programming",
+        "English 1",
+        "Foundation OF Business Management",
+        "Basic Mathematics"
+    ],
+    2:[
+        "Digital Logic",
+        "Java Programming",
+        "Discrete Structure",
+        "Business Communication",
+        "OBHRM"
+    ],
+    3:[
+        "Microprocessor And Computer Architecture",
+        "Web Technology 1",
+        "Data Structure And Algorithms",
+        "Financial Accounting",
+        "Business Statistics"
+    ],
+    4:[
+        "Web Technology",
+        "Database Management System",
+        "Business Data Communication And Networking",
+        "Operating System",
+        "Economics For Business",
+        "Cost And Management Accounting"
+    ],
+    5:[
+        "Software Design And Development",
+        "Programming With Python",
+        "Information Security",
+        "Fundamentals Of Marketing",
+        "Artificial Intelligence"
+    ],
+    6:[
+        "Business Information System",
+        "IT Ethics And Cybersecurity",
+        "Fundamentals of Corporate Finance",
+        "Business Environment",
+        "Business Research Method"
+    ],
+    7:[
+        "E-commerce And Internet Marketing",
+        "Sociology For Business Management",
+        "Operations Management",
+        "Strategic Management"
+    ],
+    8:[
+        "IT Entrepreneurship And Management",
+        "Business Intelligence",
+        "Digital Economy"
+    ]
+};
+
+function showSemester(sem,button){
+    document.querySelectorAll(".semester-buttons button")
+        .forEach(btn=>btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById("subjectTitle").textContent =
+        `Semester ${sem} Subjects`;
+
+    const container = document.getElementById("subjects");
+    container.innerHTML = "";
+
+    semesters[sem].forEach((subject,index)=>{
+        const card = document.createElement("div");
+        card.className = "subject-card";
+
+        const name = document.createElement("h3");
+        name.textContent = subject;
+
+        const number = document.createElement("p");
+        number.textContent = `Subject ${index+1}`;
+
+        card.append(name,number);
+        container.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>
