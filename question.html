@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,105 +17,541 @@
 body{
     background:#f4f7fb;
     color:#111827;
-    padding:25px;
+    transition:0.3s;
 }
 
 .header{
+    background:#F7FBFF;
+    padding:16px 25px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:25px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.07);
+    position:sticky;
+    top:0;
+    z-index:100;
+    transition:0.3s;
 }
 
-h1{
-    color:#0b4db8;
-    font-size:25px;
-}
-
-.back-button{
-    background:#0b4db8;
-    color:white;
-    padding:10px 15px;
-    border-radius:9px;
-    text-decoration:none;
-    font-weight:600;
-}
-
-.semester-section{
-    background:#0b4db8;
-    padding:22px;
-    border-radius:18px;
-    margin-bottom:25px;
-}
-
-.semester-section h2{
-    color:white;
-    margin-bottom:15px;
-}
-
-.semester-buttons{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+.logo{
+    display:flex;
+    align-items:center;
     gap:12px;
 }
 
-.semester-buttons button{
-    padding:13px;
-    border:none;
+.logo-icon{
+    width:45px;
+    height:45px;
     border-radius:12px;
-    background:white;
-    color:#111827;
-    font-weight:700;
-    cursor:pointer;
+    background:#0b4db8;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
 }
 
-.semester-buttons button.active{
-    background:#dbeafe;
+.logo h1{
+    font-size:21px;
     color:#0b4db8;
 }
 
-.subject-title{
+.logo span{
+    font-size:13px;
+    color:#6b7280;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.header-button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#e8f0fe;
+    color:#0b4db8;
+    cursor:pointer;
+    font-weight:600;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.header-button:hover{
+    background:#dbeafe;
+}
+
+.main{
+    max-width:1200px;
+    margin:auto;
+    padding:28px;
+}
+
+/* HERO */
+
+.hero{
+    background:linear-gradient(120deg,#083c91,#0b4db8,#3985e8);
+    border-radius:22px;
+    padding:35px;
+    color:white;
+    margin-bottom:30px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero h2{
+    font-size:29px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#dbeafe;
+    font-size:15px;
+    line-height:1.6;
+    max-width:600px;
+}
+
+.hero-stats{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+.stat{
+    background:rgba(255,255,255,0.17);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:10px 15px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* SECTION */
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.section-heading h2{
     color:#0b4db8;
     font-size:22px;
-    margin-bottom:18px;
+}
+
+.section-heading p{
+    color:#6b7280;
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* SEMESTERS */
+
+.semester-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:35px;
+}
+
+.semester-card{
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:17px;
+    padding:20px;
+    cursor:pointer;
+    transition:0.2s;
+    position:relative;
+    overflow:hidden;
+}
+
+.semester-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 22px rgba(11,77,184,0.12);
+    border-color:#93c5fd;
+}
+
+.semester-card.active{
+    border:2px solid #0b4db8;
+    background:#eff6ff;
+}
+
+.semester-number{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#e8f0fe;
+    color:#0b4db8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:13px;
+}
+
+.semester-card h3{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.semester-card p{
+    color:#6b7280;
+    font-size:12px;
+}
+
+.semester-arrow{
+    position:absolute;
+    right:18px;
+    bottom:20px;
+    color:#0b4db8;
+    font-size:19px;
+}
+
+/* SUBJECTS */
+
+.subject-section{
+    display:none;
+}
+
+.subject-section.show{
+    display:block;
 }
 
 .subject-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:16px;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
 }
 
 .subject-card{
     background:white;
+    border:1px solid #e2e8f0;
+    border-radius:17px;
     padding:20px;
-    border-radius:14px;
-    border-left:5px solid #0b4db8;
-    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    box-shadow:0 3px 12px rgba(0,0,0,0.04);
+    transition:0.2s;
 }
 
-.subject-card h3{
-    font-size:17px;
-    margin-bottom:8px;
+.subject-card:hover{
+    box-shadow:0 7px 20px rgba(0,0,0,0.08);
+    transform:translateY(-2px);
 }
 
-.subject-card p{
+.subject-top{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:17px;
+}
+
+.subject-icon{
+    width:45px;
+    height:45px;
+    flex-shrink:0;
+    border-radius:13px;
+    background:#e8f0fe;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.subject-info{
+    flex:1;
+    min-width:0;
+}
+
+.subject-info h3{
+    font-size:16px;
+    line-height:1.4;
+    margin-bottom:4px;
+}
+
+.subject-info p{
+    color:#6b7280;
+    font-size:12px;
+}
+
+.subject-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.view-button,
+.upload-button{
+    padding:11px 8px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+    transition:0.2s;
+}
+
+.view-button{
+    background:#0b4db8;
+    color:white;
+}
+
+.view-button:hover{
+    background:#083c91;
+}
+
+.upload-button{
+    background:#e8f0fe;
     color:#0b4db8;
-    font-weight:600;
 }
 
-@media(max-width:600px){
-    body{
+.upload-button:hover{
+    background:#dbeafe;
+}
+
+/* MODAL */
+
+.modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.modal-overlay.show{
+    display:flex;
+}
+
+.modal{
+    width:100%;
+    max-width:650px;
+    max-height:85vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    color:#111827;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    color:#0b4db8;
+    font-size:21px;
+}
+
+.close-button{
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:50%;
+    background:#f1f5f9;
+    cursor:pointer;
+    font-size:19px;
+    color:#111827;
+}
+
+.empty-state{
+    background:#f4f7fb;
+    border:1px dashed #cbd5e1;
+    border-radius:15px;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.empty-icon{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.empty-state h3{
+    margin-bottom:8px;
+    color:#0b4db8;
+}
+
+.empty-state p{
+    color:#64748b;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.modal-footer{
+    margin-top:18px;
+    text-align:right;
+}
+
+.modal-footer button{
+    padding:10px 18px;
+    background:#0b4db8;
+    color:white;
+    border:none;
+    border-radius:9px;
+    cursor:pointer;
+}
+
+/* DARK MODE */
+
+body.dark-mode{
+    background:#111827;
+    color:#f9fafb;
+}
+
+body.dark-mode .header{
+    background:#1f2937;
+    box-shadow:0 2px 12px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .logo h1,
+body.dark-mode .section-heading h2{
+    color:#60a5fa;
+}
+
+body.dark-mode .logo span{
+    color:#9ca3af;
+}
+
+body.dark-mode .header-button{
+    background:#374151;
+    color:#60a5fa;
+}
+
+body.dark-mode .header-button:hover{
+    background:#4b5563;
+}
+
+body.dark-mode .semester-card,
+body.dark-mode .subject-card{
+    background:#1f2937;
+    border-color:#374151;
+    color:#f9fafb;
+}
+
+body.dark-mode .semester-card.active{
+    background:#273b59;
+    border-color:#60a5fa;
+}
+
+body.dark-mode .semester-number,
+body.dark-mode .subject-icon{
+    background:#374151;
+    color:#60a5fa;
+}
+
+body.dark-mode .semester-card p,
+body.dark-mode .subject-info p,
+body.dark-mode .section-heading p{
+    color:#9ca3af;
+}
+
+body.dark-mode .semester-arrow{
+    color:#60a5fa;
+}
+
+body.dark-mode .upload-button{
+    background:#374151;
+    color:#60a5fa;
+}
+
+body.dark-mode .upload-button:hover{
+    background:#4b5563;
+}
+
+body.dark-mode .modal{
+    background:#1f2937;
+    color:white;
+}
+
+body.dark-mode .modal-header h2,
+body.dark-mode .empty-state h3{
+    color:#60a5fa;
+}
+
+body.dark-mode .empty-state{
+    background:#111827;
+    border-color:#4b5563;
+}
+
+body.dark-mode .empty-state p{
+    color:#9ca3af;
+}
+
+body.dark-mode .close-button{
+    background:#374151;
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+    .semester-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+    .header{
+        padding:12px;
+    }
+
+    .logo h1{
+        font-size:17px;
+    }
+
+    .logo-icon{
+        width:38px;
+        height:38px;
+    }
+
+    .header-actions{
+        gap:6px;
+    }
+
+    .header-button{
+        padding:9px 10px;
+        font-size:12px;
+    }
+
+    .main{
+        padding:17px;
+        padding-bottom:35px;
+    }
+
+    .hero{
+        padding:23px;
+    }
+
+    .hero h2{
+        font-size:23px;
+    }
+
+    .subject-grid{
+        grid-template-columns:1fr;
+    }
+
+    .semester-card{
         padding:15px;
     }
 
-    .header{
-        gap:12px;
-        align-items:flex-start;
+    .semester-card h3{
+        font-size:14px;
     }
 
-    h1{
-        font-size:21px;
+    .section-heading h2{
+        font-size:19px;
     }
 }
 </style>
@@ -122,33 +559,133 @@ h1{
 
 <body>
 
-<div class="header">
-    <h1>📝 Question Hub</h1>
-    <a class="back-button" href="index.html">← Back</a>
-</div>
+<header class="header">
 
-<div class="semester-section">
-    <h2>Select Semester</h2>
+    <div class="logo">
+        <div class="logo-icon">📘</div>
 
-    <div class="semester-buttons">
-        <button onclick="showSemester(1,this)">Semester 1</button>
-        <button onclick="showSemester(2,this)">Semester 2</button>
-        <button onclick="showSemester(3,this)">Semester 3</button>
-        <button onclick="showSemester(4,this)">Semester 4</button>
-        <button onclick="showSemester(5,this)">Semester 5</button>
-        <button onclick="showSemester(6,this)">Semester 6</button>
-        <button onclick="showSemester(7,this)">Semester 7</button>
-        <button onclick="showSemester(8,this)">Semester 8</button>
+        <div>
+            <h1>My BITM</h1>
+            <span>Question Hub</span>
+        </div>
     </div>
+
+    <div class="header-actions">
+
+        <a href="index.html" class="header-button">
+            ← Home
+        </a>
+
+        <button class="header-button"
+            onclick="toggleDarkMode()"
+            id="darkButton"
+            type="button">
+            🌙
+        </button>
+
+    </div>
+
+</header>
+
+<main class="main">
+
+    <section class="hero">
+
+        <h2>📝 Your Question Paper Library</h2>
+
+        <p>
+            Find semester-wise and subject-wise question papers.
+            Explore previous questions and prepare for your examinations.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat">📚 8 Semesters</div>
+            <div class="stat">📖 Subject-wise Papers</div>
+            <div class="stat">📄 PDF Library</div>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Choose Your Semester</h2>
+                <p>Select a semester to explore its subjects.</p>
+            </div>
+
+        </div>
+
+        <div class="semester-grid" id="semesterGrid"></div>
+
+    </section>
+
+    <section class="subject-section" id="subjectSection">
+
+        <div class="section-heading">
+
+            <div>
+                <h2 id="subjectTitle">Semester Subjects</h2>
+                <p>Select View PDFs or Upload PDF for a subject.</p>
+            </div>
+
+        </div>
+
+        <div class="subject-grid" id="subjectGrid"></div>
+
+    </section>
+
+</main>
+
+<!-- PDF MODAL -->
+
+<div class="modal-overlay"
+    id="modalOverlay"
+    onclick="closeModal(event)">
+
+    <div class="modal" onclick="event.stopPropagation()">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Question Papers</h2>
+
+            <button class="close-button"
+                onclick="closeModal()"
+                type="button">
+                ✕
+            </button>
+
+        </div>
+
+        <div class="empty-state">
+
+            <div class="empty-icon" id="modalIcon">📄</div>
+
+            <h3 id="emptyTitle">No Question Papers Yet</h3>
+
+            <p id="emptyMessage">
+                Question papers will appear here once they are uploaded.
+            </p>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button onclick="closeModal()" type="button">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
-
-<h2 class="subject-title" id="subjectTitle">
-    Click a semester to view its subjects
-</h2>
-
-<div class="subject-grid" id="subjects"></div>
 
 <script>
+
+/* SUBJECT DATA */
+
 const semesters = {
     1:[
         "Foundation of Information Technology",
@@ -157,6 +694,7 @@ const semesters = {
         "Foundation OF Business Management",
         "Basic Mathematics"
     ],
+
     2:[
         "Digital Logic",
         "Java Programming",
@@ -164,6 +702,7 @@ const semesters = {
         "Business Communication",
         "OBHRM"
     ],
+
     3:[
         "Microprocessor And Computer Architecture",
         "Web Technology 1",
@@ -171,6 +710,7 @@ const semesters = {
         "Financial Accounting",
         "Business Statistics"
     ],
+
     4:[
         "Web Technology",
         "Database Management System",
@@ -179,6 +719,7 @@ const semesters = {
         "Economics For Business",
         "Cost And Management Accounting"
     ],
+
     5:[
         "Software Design And Development",
         "Programming With Python",
@@ -186,6 +727,7 @@ const semesters = {
         "Fundamentals Of Marketing",
         "Artificial Intelligence"
     ],
+
     6:[
         "Business Information System",
         "IT Ethics And Cybersecurity",
@@ -193,12 +735,14 @@ const semesters = {
         "Business Environment",
         "Business Research Method"
     ],
+
     7:[
         "E-commerce And Internet Marketing",
         "Sociology For Business Management",
         "Operations Management",
         "Strategic Management"
     ],
+
     8:[
         "IT Entrepreneurship And Management",
         "Business Intelligence",
@@ -206,32 +750,272 @@ const semesters = {
     ]
 };
 
-function showSemester(sem,button){
-    document.querySelectorAll(".semester-buttons button")
-        .forEach(btn=>btn.classList.remove("active"));
 
-    button.classList.add("active");
+/* CREATE SEMESTER CARDS */
+
+function createSemesters(){
+
+    const semesterGrid =
+        document.getElementById("semesterGrid");
+
+    semesterGrid.innerHTML = "";
+
+    for(let sem=1;sem<=8;sem++){
+
+        const card = document.createElement("div");
+
+        card.className = "semester-card";
+        card.dataset.semester = sem;
+
+        card.innerHTML = `
+            <div class="semester-number">
+                ${String(sem).padStart(2,"0")}
+            </div>
+
+            <h3>Semester ${sem}</h3>
+
+            <p>${semesters[sem].length} Subjects</p>
+
+            <div class="semester-arrow">→</div>
+        `;
+
+        card.onclick = ()=>showSemester(sem);
+
+        semesterGrid.appendChild(card);
+    }
+}
+
+
+/* SHOW SUBJECTS */
+
+function showSemester(sem){
+
+    document.querySelectorAll(".semester-card")
+        .forEach(card=>{
+
+            card.classList.toggle(
+                "active",
+                Number(card.dataset.semester)===sem
+            );
+
+        });
 
     document.getElementById("subjectTitle").textContent =
         `Semester ${sem} Subjects`;
 
-    const container = document.getElementById("subjects");
-    container.innerHTML = "";
+    const subjectGrid =
+        document.getElementById("subjectGrid");
+
+    subjectGrid.innerHTML = "";
 
     semesters[sem].forEach((subject,index)=>{
+
         const card = document.createElement("div");
+
         card.className = "subject-card";
+
+        const top = document.createElement("div");
+        top.className = "subject-top";
+
+        const icon = document.createElement("div");
+        icon.className = "subject-icon";
+        icon.textContent = "📚";
+
+        const info = document.createElement("div");
+        info.className = "subject-info";
 
         const name = document.createElement("h3");
         name.textContent = subject;
 
         const number = document.createElement("p");
-        number.textContent = `Subject ${index+1}`;
+        number.textContent =
+            `Subject ${index+1} · Semester ${sem}`;
 
-        card.append(name,number);
-        container.appendChild(card);
+        info.append(name,number);
+        top.append(icon,info);
+
+        const actions = document.createElement("div");
+        actions.className = "subject-actions";
+
+        const viewButton = document.createElement("button");
+
+        viewButton.className = "view-button";
+        viewButton.textContent = "👁 View PDFs";
+
+        viewButton.onclick = ()=>{
+            openModal("view",subject);
+        };
+
+        const uploadButton = document.createElement("button");
+
+        uploadButton.className = "upload-button";
+        uploadButton.textContent = "⬆ Upload PDF";
+
+        uploadButton.onclick = ()=>{
+            openModal("upload",subject);
+        };
+
+        actions.append(viewButton,uploadButton);
+
+        card.append(top,actions);
+
+        subjectGrid.appendChild(card);
+
     });
+
+    document.getElementById("subjectSection")
+        .classList.add("show");
+
+    const url = new URL(window.location.href);
+
+    url.searchParams.set("semester",sem);
+
+    history.replaceState(
+        {semester:sem},
+        "",
+        url
+    );
+
+    document.getElementById("subjectSection")
+        .scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
 }
+
+
+/* OPEN MODAL */
+
+function openModal(type,subject){
+
+    const overlay =
+        document.getElementById("modalOverlay");
+
+    const title =
+        document.getElementById("modalTitle");
+
+    const icon =
+        document.getElementById("modalIcon");
+
+    const emptyTitle =
+        document.getElementById("emptyTitle");
+
+    const message =
+        document.getElementById("emptyMessage");
+
+    if(type==="view"){
+
+        title.textContent = "📄 " + subject;
+
+        icon.textContent = "📂";
+
+        emptyTitle.textContent =
+            "No Question Papers Yet";
+
+        message.textContent =
+            "Question papers for this subject will appear here once they are uploaded.";
+
+    }else{
+
+        title.textContent = "⬆ Upload - " + subject;
+
+        icon.textContent = "📤";
+
+        emptyTitle.textContent =
+            "PDF Upload Coming Soon";
+
+        message.textContent =
+            "The upload section is designed and will be connected to the admin system later.";
+
+    }
+
+    overlay.classList.add("show");
+}
+
+
+/* CLOSE MODAL */
+
+function closeModal(event){
+
+    if(event && event.target!==event.currentTarget){
+        return;
+    }
+
+    document.getElementById("modalOverlay")
+        .classList.remove("show");
+}
+
+
+/* SHARED DARK MODE */
+
+function toggleDarkMode(){
+
+    const enabled =
+        localStorage.getItem("darkMode") !== "enabled";
+
+    localStorage.setItem(
+        "darkMode",
+        enabled ? "enabled" : "disabled"
+    );
+
+    document.body.classList.toggle(
+        "dark-mode",
+        enabled
+    );
+
+    updateDarkIcon();
+}
+
+
+function updateDarkIcon(){
+
+    const enabled =
+        localStorage.getItem("darkMode")==="enabled";
+
+    document.getElementById("darkButton").textContent =
+        enabled ? "☀️" : "🌙";
+}
+
+
+/* LOAD SAVED DARK MODE AND SEMESTER */
+
+window.addEventListener("DOMContentLoaded",()=>{
+
+    const enabled =
+        localStorage.getItem("darkMode")==="enabled";
+
+    document.body.classList.toggle(
+        "dark-mode",
+        enabled
+    );
+
+    updateDarkIcon();
+
+    createSemesters();
+
+    const savedSemester =
+        new URLSearchParams(window.location.search)
+        .get("semester");
+
+    if(savedSemester && semesters[savedSemester]){
+
+        showSemester(Number(savedSemester));
+
+    }
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown",event=>{
+
+    if(event.key==="Escape"){
+        closeModal();
+    }
+
+});
+
 </script>
 
 </body>
