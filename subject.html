@@ -1,426 +1,557 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My BITM Notes</title>
+<title>Question Hub - My BITM Notes</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
 }
 
-body {
-    background: #f4f7fb;
-    color: #111827;
-    transition: 0.3s;
+body{
+    background:#f4f7fb;
+    color:#111827;
+    transition:0.3s;
 }
 
-.header {
-    background: #F7FBFF;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+.header{
+    background:#F7FBFF;
+    padding:16px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 12px rgba(0,0,0,0.07);
+    position:sticky;
+    top:0;
+    z-index:100;
+    transition:0.3s;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 190px;
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
-.logo-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: #0b4db8;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
+.logo-icon{
+    width:45px;
+    height:45px;
+    border-radius:12px;
+    background:#0b4db8;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
 }
 
-.logo-text h1 {
-    font-size: 22px;
-    color: #0b4db8;
-    line-height: 1;
+.logo h1{
+    font-size:21px;
+    color:#0b4db8;
 }
 
-.logo-text span {
-    font-size: 14px;
-    color: #6b7280;
+.logo span{
+    font-size:13px;
+    color:#6b7280;
 }
 
-.search-box {
-    flex: 1;
-    max-width: 650px;
-    background: #f4f7fb;
-    border: 1px solid #dbe3f0;
-    border-radius: 999px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
-.search-box span {
-    color: #6b7280;
-    font-size: 18px;
+.header-button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#e8f0fe;
+    color:#0b4db8;
+    cursor:pointer;
+    font-weight:600;
+    text-decoration:none;
+    font-size:14px;
 }
 
-.search-box input {
-    border: none;
-    outline: none;
-    background: transparent;
-    width: 100%;
-    font-size: 15px;
-    color: inherit;
+.header-button:hover{
+    background:#dbeafe;
 }
 
-.actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+.main{
+    max-width:1200px;
+    margin:auto;
+    padding:28px;
 }
 
-.profile {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #e5e7eb;
+/* HERO */
+
+.hero{
+    background:linear-gradient(120deg,#083c91,#0b4db8,#3985e8);
+    border-radius:22px;
+    padding:35px;
+    color:white;
+    margin-bottom:30px;
+    position:relative;
+    overflow:hidden;
 }
 
-.icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #f4f7fb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 18px;
+.hero h2{
+    font-size:29px;
+    margin-bottom:10px;
 }
 
-.icon:hover {
-    background: #e8f0fe;
+.hero p{
+    color:#dbeafe;
+    font-size:15px;
+    line-height:1.6;
+    max-width:600px;
 }
 
-.main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 30px;
+.hero-stats{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:22px;
 }
 
-.back-button {
-    display: inline-block;
-    margin-bottom: 25px;
-    padding: 10px 18px;
-    background: #0b4db8;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: 600;
+.stat{
+    background:rgba(255,255,255,0.17);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:10px 15px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:600;
 }
 
-.back-button:hover {
-    background: #0a44a3;
+/* SECTION */
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
 }
 
-.subject-header {
-    background: #0b4db8;
-    color: white;
-    border-radius: 22px;
-    padding: 30px;
-    margin-bottom: 30px;
+.section-heading h2{
+    color:#0b4db8;
+    font-size:22px;
 }
 
-.subject-header h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
+.section-heading p{
+    color:#6b7280;
+    font-size:13px;
+    margin-top:5px;
 }
 
-.subject-header p {
-    font-size: 16px;
-    opacity: 0.9;
+/* SEMESTERS */
+
+.semester-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:35px;
 }
 
-.chapter-title {
-    font-size: 24px;
-    color: #0b4db8;
-    margin-bottom: 20px;
-    font-weight: 700;
+.semester-card{
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:17px;
+    padding:20px;
+    cursor:pointer;
+    transition:0.2s;
+    position:relative;
+    overflow:hidden;
 }
 
-.chapter-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+.semester-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 22px rgba(11,77,184,0.12);
+    border-color:#93c5fd;
 }
 
-.chapter-card {
-    background: white;
-    border-radius: 18px;
-    padding: 22px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    border-left: 6px solid #0b4db8;
-    transition: 0.2s;
-    min-width: 0;
+.semester-card.active{
+    border:2px solid #0b4db8;
+    background:#eff6ff;
 }
 
-.chapter-card:hover {
-    transform: translateY(-3px);
-    background: #f8fbff;
+.semester-number{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#e8f0fe;
+    color:#0b4db8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:13px;
 }
 
-.chapter-number {
-    font-size: 14px;
-    font-weight: 700;
-    color: #0b4db8;
-    margin-bottom: 10px;
+.semester-card h3{
+    font-size:16px;
+    margin-bottom:5px;
 }
 
-.chapter-name {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.4;
-    margin-bottom: 16px;
+.semester-card p{
+    color:#6b7280;
+    font-size:12px;
 }
 
-.chapter-options {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+.semester-arrow{
+    position:absolute;
+    right:18px;
+    bottom:20px;
+    color:#0b4db8;
+    font-size:19px;
 }
 
-.pdf-button,
-.admin-add-button {
-    display: inline-block;
-    padding: 10px 14px;
-    border: none;
-    border-radius: 9px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 14px;
-    text-decoration: none;
+/* SUBJECTS */
+
+.subject-section{
+    display:none;
 }
 
-.pdf-button {
-    background: #e8f0fe;
-    color: #0b4db8;
+.subject-section.show{
+    display:block;
 }
 
-.pdf-button:hover {
-    background: #dbeafe;
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
 }
 
-.admin-add-button {
-    background: #0b4db8;
-    color: white;
+.subject-card{
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.04);
+    transition:0.2s;
 }
 
-.admin-add-button:hover {
-    background: #0a44a3;
+.subject-card:hover{
+    box-shadow:0 7px 20px rgba(0,0,0,0.08);
+    transform:translateY(-2px);
 }
 
-.saved-pdfs {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 14px;
+.subject-top{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:17px;
 }
 
-.saved-pdf {
-    display: block;
-    padding: 10px 12px;
-    background: #f0f7ff;
-    color: #0b4db8;
-    border-radius: 9px;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-    font-weight: 600;
-    font-size: 14px;
+.subject-icon{
+    width:45px;
+    height:45px;
+    flex-shrink:0;
+    border-radius:13px;
+    background:#e8f0fe;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
 }
 
-.saved-pdf:hover {
-    background: #dbeafe;
+.subject-info{
+    flex:1;
+    min-width:0;
 }
 
-.pdf-status {
-    margin-top: 12px;
-    color: #6b7280;
-    font-size: 13px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+.subject-info h3{
+    font-size:16px;
+    line-height:1.4;
+    margin-bottom:4px;
 }
 
-.login-link {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 9px 14px;
-    background: #0b4db8;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
+.subject-info p{
+    color:#6b7280;
+    font-size:12px;
 }
 
-body.dark-mode {
-    background: #111827;
-    color: #f9fafb;
+.subject-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
 }
 
-body.dark-mode .header {
-    background: #1f2937;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+.view-button,
+.upload-button{
+    padding:11px 8px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+    transition:0.2s;
 }
 
-body.dark-mode .logo-text h1 {
-    color: #60a5fa;
+.view-button{
+    background:#0b4db8;
+    color:white;
 }
 
-body.dark-mode .logo-text span {
-    color: #9ca3af;
+.view-button:hover{
+    background:#083c91;
 }
 
-body.dark-mode .search-box {
-    background: #374151;
-    border-color: #4b5563;
+.upload-button{
+    background:#e8f0fe;
+    color:#0b4db8;
 }
 
-body.dark-mode .search-box span {
-    color: #d1d5db;
+.upload-button:hover{
+    background:#dbeafe;
 }
 
-body.dark-mode .search-box input {
-    color: white;
+/* MODAL */
+
+.modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
 
-body.dark-mode .search-box input::placeholder {
-    color: #9ca3af;
+.modal-overlay.show{
+    display:flex;
 }
 
-body.dark-mode .icon {
-    background: #374151;
+.modal{
+    width:100%;
+    max-width:650px;
+    max-height:85vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    color:#111827;
 }
 
-body.dark-mode .icon:hover {
-    background: #4b5563;
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
 }
 
-body.dark-mode .profile {
-    border-color: #4b5563;
+.modal-header h2{
+    color:#0b4db8;
+    font-size:21px;
 }
 
-body.dark-mode .chapter-title {
-    color: #60a5fa;
+.close-button{
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:50%;
+    background:#f1f5f9;
+    cursor:pointer;
+    font-size:19px;
+    color:#111827;
 }
 
-body.dark-mode .chapter-card {
-    background: #1f2937;
-    color: #f9fafb;
-    border-left-color: #3b82f6;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+.empty-state{
+    background:#f4f7fb;
+    border:1px dashed #cbd5e1;
+    border-radius:15px;
+    padding:40px 20px;
+    text-align:center;
 }
 
-body.dark-mode .chapter-card:hover {
-    background: #263449;
+.empty-icon{
+    font-size:42px;
+    margin-bottom:12px;
 }
 
-body.dark-mode .chapter-number {
-    color: #60a5fa;
+.empty-state h3{
+    margin-bottom:8px;
+    color:#0b4db8;
 }
 
-body.dark-mode .chapter-name {
-    color: #f9fafb;
+.empty-state p{
+    color:#64748b;
+    font-size:14px;
+    line-height:1.6;
 }
 
-body.dark-mode .pdf-button,
-body.dark-mode .saved-pdf {
-    background: #263b5c;
-    color: #93c5fd;
+.modal-footer{
+    margin-top:18px;
+    text-align:right;
 }
 
-body.dark-mode .pdf-button:hover,
-body.dark-mode .saved-pdf:hover {
-    background: #334b70;
+.modal-footer button{
+    padding:10px 18px;
+    background:#0b4db8;
+    color:white;
+    border:none;
+    border-radius:9px;
+    cursor:pointer;
 }
 
-body.dark-mode .admin-add-button,
-body.dark-mode .login-link {
-    background: #2563eb;
-    color: white;
+/* DARK MODE */
+
+body.dark-mode{
+    background:#111827;
+    color:#f9fafb;
 }
 
-body.dark-mode .pdf-status {
-    color: #9ca3af;
+body.dark-mode .header{
+    background:#1f2937;
+    box-shadow:0 2px 12px rgba(0,0,0,0.3);
 }
 
-#pdf-upload-form input,
-#pdf-upload-form select {
-    font: inherit;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    background: white;
-    color: #111827;
+body.dark-mode .logo h1,
+body.dark-mode .section-heading h2{
+    color:#60a5fa;
 }
 
-#pdf-upload-form button {
-    border: none;
-    border-radius: 8px;
-    background: #0b4db8;
-    color: white;
-    font-weight: 600;
+body.dark-mode .logo span{
+    color:#9ca3af;
 }
 
-#pdf-upload-form button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+body.dark-mode .header-button{
+    background:#374151;
+    color:#60a5fa;
 }
 
-@media(max-width: 700px) {
-    .header {
-        flex-wrap: wrap;
+body.dark-mode .header-button:hover{
+    background:#4b5563;
+}
+
+body.dark-mode .semester-card,
+body.dark-mode .subject-card{
+    background:#1f2937;
+    border-color:#374151;
+    color:#f9fafb;
+}
+
+body.dark-mode .semester-card.active{
+    background:#273b59;
+    border-color:#60a5fa;
+}
+
+body.dark-mode .semester-number,
+body.dark-mode .subject-icon{
+    background:#374151;
+    color:#60a5fa;
+}
+
+body.dark-mode .semester-card p,
+body.dark-mode .subject-info p,
+body.dark-mode .section-heading p{
+    color:#9ca3af;
+}
+
+body.dark-mode .semester-arrow{
+    color:#60a5fa;
+}
+
+body.dark-mode .upload-button{
+    background:#374151;
+    color:#60a5fa;
+}
+
+body.dark-mode .upload-button:hover{
+    background:#4b5563;
+}
+
+body.dark-mode .modal{
+    background:#1f2937;
+    color:white;
+}
+
+body.dark-mode .modal-header h2,
+body.dark-mode .empty-state h3{
+    color:#60a5fa;
+}
+
+body.dark-mode .empty-state{
+    background:#111827;
+    border-color:#4b5563;
+}
+
+body.dark-mode .empty-state p{
+    color:#9ca3af;
+}
+
+body.dark-mode .close-button{
+    background:#374151;
+    color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+    .semester-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+    .header{
+        padding:12px;
     }
 
-    .search-box {
-        order: 3;
-        width: 100%;
-        max-width: none;
+    .logo h1{
+        font-size:17px;
     }
 
-    .main {
-        padding: 18px;
+    .logo-icon{
+        width:38px;
+        height:38px;
     }
 
-    .subject-header {
-        padding: 22px;
+    .header-actions{
+        gap:6px;
     }
 
-    .subject-header h1 {
-        font-size: 24px;
+    .header-button{
+        padding:9px 10px;
+        font-size:12px;
     }
 
-    .chapter-options {
-        flex-direction: column;
+    .main{
+        padding:17px;
+        padding-bottom:35px;
     }
 
-    .pdf-button,
-    .admin-add-button {
-        text-align: center;
-        width: 100%;
+    .hero{
+        padding:23px;
+    }
+
+    .hero h2{
+        font-size:23px;
+    }
+
+    .subject-grid{
+        grid-template-columns:1fr;
+    }
+
+    .semester-card{
+        padding:15px;
+    }
+
+    .semester-card h3{
+        font-size:14px;
+    }
+
+    .section-heading h2{
+        font-size:19px;
     }
 }
 </style>
@@ -428,127 +559,159 @@ body.dark-mode .pdf-status {
 
 <body>
 
-<div class="header">
+<header class="header">
+
     <div class="logo">
         <div class="logo-icon">📘</div>
-        <div class="logo-text">
+
+        <div>
             <h1>My BITM</h1>
-            <span>Notes</span>
+            <span>Question Hub</span>
         </div>
     </div>
 
-    <div class="search-box">
-        <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search chapters...">
-    </div>
+    <div class="header-actions">
 
-    <div class="actions">
-        <a href="profile.html">
-            <img src="profile.jpg" class="profile" alt="Profile">
+        <a href="index.html" class="header-button">
+            ← Home
         </a>
-        <div class="icon" title="Notifications">🔔</div>
-        <div class="icon" id="darkModeButton" title="Dark Mode">🌙</div>
-    </div>
-</div>
 
-<div class="main">
-    <a href="index.html" class="back-button" id="backButton">← Back to My BITM</a>
+        <button class="header-button"
+            onclick="toggleDarkMode()"
+            id="darkButton"
+            type="button">
+            🌙
+        </button>
 
-    <div class="subject-header">
-        <h1 id="subjectName">Subject</h1>
-        <p id="semesterName">Semester • BITM</p>
     </div>
 
-    <div class="chapter-title">Chapters</div>
-    <div class="chapter-grid" id="chapterGrid"></div>
+</header>
 
-    <p class="pdf-status" id="pageStatus" role="status" aria-live="polite">
-        Checking login status...
-    </p>
+<main class="main">
 
-    <div id="loginAction"></div>
+    <section class="hero">
+
+        <h2>📝 Your Question Paper Library</h2>
+
+        <p>
+            Find semester-wise and subject-wise question papers.
+            Explore previous questions and prepare for your examinations.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat">📚 8 Semesters</div>
+            <div class="stat">📖 Subject-wise Papers</div>
+            <div class="stat">📄 PDF Library</div>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Choose Your Semester</h2>
+                <p>Select a semester to explore its subjects.</p>
+            </div>
+
+        </div>
+
+        <div class="semester-grid" id="semesterGrid"></div>
+
+    </section>
+
+    <section class="subject-section" id="subjectSection">
+
+        <div class="section-heading">
+
+            <div>
+                <h2 id="subjectTitle">Semester Subjects</h2>
+                <p>Select View PDFs or Upload PDF for a subject.</p>
+            </div>
+
+        </div>
+
+        <div class="subject-grid" id="subjectGrid"></div>
+
+    </section>
+
+</main>
+
+<!-- PDF MODAL -->
+
+<div class="modal-overlay"
+    id="modalOverlay"
+    onclick="closeModal(event)">
+
+    <div class="modal" onclick="event.stopPropagation()">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Question Papers</h2>
+
+            <button class="close-button"
+                onclick="closeModal()"
+                type="button">
+                ✕
+            </button>
+
+        </div>
+
+        <div class="empty-state">
+
+            <div class="empty-icon" id="modalIcon">📄</div>
+
+            <h3 id="emptyTitle">No Question Papers Yet</h3>
+
+            <p id="emptyMessage">
+                Question papers will appear here once they are uploaded.
+            </p>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button onclick="closeModal()" type="button">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
-<script type="module">
-import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+<script>
 
-import {
-    getFirestore,
-    collection,
-    getDocs,
-    addDoc,
-    serverTimestamp
-} from
-    "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+/* SUBJECT DATA */
 
-import {
-    getAuth,
-    onAuthStateChanged,
-    setPersistence,
-    browserLocalPersistence
-} from
-    "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-
-/* FIREBASE CONFIGURATION */
-
-const firebaseConfig = {
-    apiKey: "AIzaSyDi2MagVoXj6STUHRg8tCAp53rUofsTN2M",
-    authDomain: "my-bitm-notes.firebaseapp.com",
-    projectId: "my-bitm-notes",
-    storageBucket: "my-bitm-notes.firebasestorage.app",
-    messagingSenderId: "806626631556",
-    appId: "1:806626631556:web:3e1ff6d9474580fc5e47d1",
-    measurementId: "G-RYR93GQ15R"
-};
-
-const ADMIN_UID = "DL3vp2hyOXeIgAyd3lvkK7vIF1z1";
-
-const UPLOAD_FUNCTION_URL =
-    "https://alwoegbhtotladrtaouk.supabase.co/functions/v1/upload-pdf";
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
-
-const params = new URLSearchParams(location.search);
-const semester = params.get("semester");
-const subjectIndex = params.get("subject");
-
-/* BACK TO THE SAME SEMESTER ON THE MAIN PAGE */
-
-const backButton = document.getElementById("backButton");
-
-if (backButton && semester) {
-    backButton.href = `index.html?semester=${encodeURIComponent(semester)}`;
-}
-
-const subjects = {
-    1: [
+const semesters = {
+    1:[
         "Foundation of Information Technology",
         "C Programming",
         "English 1",
-        "Foundation of Business Management",
-        "Basic Mathematics",
-        "Assignment"
+        "Foundation OF Business Management",
+        "Basic Mathematics"
     ],
-    2: [
+
+    2:[
         "Digital Logic",
         "Java Programming",
         "Discrete Structure",
         "Business Communication",
-        "OBHRM",
-        "Assignment"
+        "OBHRM"
     ],
-    3: [
+
+    3:[
         "Microprocessor And Computer Architecture",
         "Web Technology 1",
         "Data Structure And Algorithms",
         "Financial Accounting",
-        "Business Statistics",
-        "Assignment"
+        "Business Statistics"
     ],
-    4: [
+
+    4:[
         "Web Technology",
         "Database Management System",
         "Business Data Communication And Networking",
@@ -556,635 +719,303 @@ const subjects = {
         "Economics For Business",
         "Cost And Management Accounting"
     ],
-    5: [
+
+    5:[
         "Software Design And Development",
         "Programming With Python",
         "Information Security",
         "Fundamentals Of Marketing",
-        "Artificial Intelligence",
-        "Assignment"
+        "Artificial Intelligence"
     ],
-    6: [
+
+    6:[
         "Business Information System",
         "IT Ethics And Cybersecurity",
         "Fundamentals of Corporate Finance",
         "Business Environment",
-        "Business Research Method",
-        "Assignment"
+        "Business Research Method"
     ],
-    7: [
+
+    7:[
         "E-commerce And Internet Marketing",
         "Sociology For Business Management",
         "Operations Management",
-        "Strategic Management",
-        "Internship",
-        "Project/Assignment"
+        "Strategic Management"
     ],
-    8: [
+
+    8:[
         "IT Entrepreneurship And Management",
         "Business Intelligence",
-        "Digital Economy",
-        "Project",
-        "Project",
-        "Project"
+        "Digital Economy"
     ]
 };
 
-const chapters = {
-    "1-1": [
-        "Introduction to Programming Language",
-        "Basic Elements of C",
-        "Data Input and Output",
-        "Operators",
-        "Control Statements",
-        "Functions, Arrays and Strings",
-        "Pointers",
-        "Structures and Unions",
-        "Preprocessor in C",
-        "File Handling",
-        "Graphics Programming in C"
-    ],
-    "1-2": [
-        "Cross-Cultural Communication",
-        "Mass Media, Information, and Technology",
-        "Issues of Ethics",
-        "Tradition, Progress, and Development",
-        "Self, Reflection, and Experience",
-        "Observation, Change, and Description"
-    ],
-    "1-3": [
-        "Introduction to Business and Management",
-        "Planning, Decision Making and Problem Solving",
-        "Organizing",
-        "Leadership",
-        "Controlling",
-        "Ethics, Social Responsibility and Contemporary Issues"
-    ],
-    "1-4": [
-        "Set Theory and Real Number",
-        "Complex Number",
-        "Function, Limit and Continuity",
-        "Differential and Its Application",
-        "Integration and Its Application",
-        "Differential Equation",
-        "Vector",
-        "Matrix and Determinant",
-        "Least Square Method"
-    ],
-    "1-0": [
-        "IT Computer Fundamentals",
-        "Hardware and Peripherals",
-        "Software",
-        "Fundamental Concepts of Data Management",
-        "Networking and Internet",
-        "Multimedia",
-        "Introduction to IT and Information Systems",
-        "Cybersecurity",
-        "IT Ethics",
-        "Emerging Technologies and Digital Transformation"
-    ],
 
-    /* SEMESTER 3 - MICROPROCESSOR AND COMPUTER ARCHITECTURE */
+/* CREATE SEMESTER CARDS */
 
-    "3-0": [
-        "Unit 1: Introduction to Microprocessor",
-        "Unit 2: 8085 Microprocessor",
-        "Unit 3: Basic Computer Organization and Design",
-        "Unit 4: Microprogrammed Control",
-        "Unit 5: Central Processing Unit",
-        "Unit 6: Pipeline and Vector Processing",
-        "Unit 7: Computer Arithmetic",
-        "Unit 8: Input-Output Organization",
-        "Unit 9: Memory Organization and Multiprocessor System"
-    ],
+function createSemesters(){
 
-    /* SEMESTER 3 - WEB PROGRAMMING I */
+    const semesterGrid =
+        document.getElementById("semesterGrid");
 
-    "3-1": [
-        "Unit 1: Web Essentials and Tools",
-        "Unit 2: HTML and HTML5: Structuring Documents",
-        "Unit 3: CSS3: Styling, Layout and Responsive Design",
-        "Unit 4: UI/UX Design for the Web",
-        "Unit 5: JavaScript and the DOM",
-        "Unit 6: Web Data and Publishing"
-    ],
+    semesterGrid.innerHTML = "";
 
-    /* SEMESTER 3 - DATABASE MANAGEMENT SYSTEM */
-
-    "3-2": [
-        "Unit 1: Database Concepts and Architecture",
-        "Unit 2: Data Modelling Using the ER/EER Model and the Relational Model",
-        "Unit 3: Database Normalization",
-        "Unit 4: Structured Query Language (SQL)",
-        "Unit 5: Transaction Processing, Concurrency Control and Recovery",
-        "Unit 6: NoSQL Databases",
-        "Unit 7: Advanced Topics"
-    ],
-
-    /* SEMESTER 3 - FINANCIAL ACCOUNTING */
-
-    "3-3": [
-        "Unit 1: Introduction to Financial Accounting",
-        "Unit 2: Conceptual Framework and Accounting Process of Transactions",
-        "Unit 3: Processing of Financial Reporting and Control",
-        "Unit 4: Processing of Accounting Reports",
-        "Unit 5: Reporting and Interpreting of Cash Flow Statement",
-        "Unit 6: Analyzing Financial Statements"
-    ],
-
-    /* SEMESTER 3 - BUSINESS STATISTICS */
-
-    "3-4": [
-        "Unit 1: Describing Data using Graphs and Tables",
-        "Unit 2: Describing Data Using Numerical Measures",
-        "Unit 3: Simple Linear Correlation Analysis",
-        "Unit 4: Simple Linear Regression Analysis",
-        "Unit 5: Probability",
-        "Unit 6: Probability Distributions",
-        "Unit 7: Sampling Theory",
-        "Unit 8: Estimation",
-        "Unit 9: Introduction to Hypothesis Testing"
-    ]
-};
-
-const subjectName = subjects[semester]?.[subjectIndex];
-
-const chapterGrid = document.getElementById("chapterGrid");
-const pageStatus = document.getElementById("pageStatus");
-const loginAction = document.getElementById("loginAction");
-const searchInput = document.getElementById("searchInput");
-const darkModeButton = document.getElementById("darkModeButton");
-
-let isAdmin = false;
-let savedNotes = [];
-
-/* CHECK SUBJECT */
-
-if (!subjectName) {
-    document.getElementById("subjectName").textContent =
-        "Subject not found";
-
-    document.getElementById("semesterName").textContent = "";
-
-    pageStatus.textContent =
-        "Please return to the main page and select a subject.";
-
-    throw new Error("Invalid semester or subject selection.");
-}
-
-document.getElementById("subjectName").textContent = subjectName;
-
-document.getElementById("semesterName").textContent =
-    `Semester ${semester} • BITM`;
-
-/* PDF LINK VALIDATION */
-
-function isValidPdfLink(value) {
-    try {
-        const url = new URL(value);
-
-        if (url.protocol !== "https:") return false;
-
-        const isGoogleDrive =
-            url.hostname === "drive.google.com" ||
-            url.hostname === "docs.google.com";
-
-        const isSupabasePdf =
-            url.hostname === "alwoegbhtotladrtaouk.supabase.co" &&
-            url.pathname.startsWith(
-                "/storage/v1/object/public/bitm-pdfs/"
-            ) &&
-            url.pathname.toLowerCase().endsWith(".pdf");
-
-        return isGoogleDrive || isSupabasePdf;
-    } catch {
-        return false;
-    }
-}
-
-/* CHAPTER NOTES */
-
-function getChapterNotes(chapterNumber) {
-    return savedNotes.filter(note =>
-        note.semester === `Semester ${semester}` &&
-        note.subject === subjectName &&
-        Number(note.chapter) === chapterNumber
-    );
-}
-
-function makePdfLink(note) {
-    const link = document.createElement("a");
-
-    link.className = "saved-pdf";
-    link.href = note.pdfLink;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    link.textContent =
-        `${note.type || "PDF"}: ${note.title || "Open PDF"}`;
-
-    return link;
-}
-
-/* LOAD SAVED PDFS */
-
-async function loadNotes() {
-    try {
-        const snapshot = await getDocs(collection(db, "notes"));
-
-        savedNotes = snapshot.docs.map(documentSnapshot => ({
-            id: documentSnapshot.id,
-            ...documentSnapshot.data()
-        }));
-
-        renderChapters();
-    } catch (error) {
-        console.error("Error loading PDFs:", error);
-
-        pageStatus.textContent =
-            "Could not load PDFs: " + error.message;
-    }
-}
-
-/* RENDER CHAPTER CARDS */
-
-function renderChapters() {
-    chapterGrid.replaceChildren();
-
-    const chapterList =
-        chapters[`${semester}-${subjectIndex}`] || [];
-
-    chapterList.forEach((chapterName, index) => {
-        const chapterNumber = index + 1;
+    for(let sem=1;sem<=8;sem++){
 
         const card = document.createElement("div");
-        card.className = "chapter-card";
 
-        const number = document.createElement("div");
-        number.className = "chapter-number";
-        number.textContent = `Chapter ${chapterNumber}`;
+        card.className = "semester-card";
+        card.dataset.semester = sem;
 
-        const name = document.createElement("div");
-        name.className = "chapter-name";
-        name.textContent = chapterName;
+        card.innerHTML = `
+            <div class="semester-number">
+                ${String(sem).padStart(2,"0")}
+            </div>
 
-        const options = document.createElement("div");
-        options.className = "chapter-options";
+            <h3>Semester ${sem}</h3>
 
-        const savedPdfs = document.createElement("div");
-        savedPdfs.className = "saved-pdfs";
+            <p>${semesters[sem].length} Subjects</p>
 
-        ["Syllabus", "Assignment"].forEach(type => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "pdf-button";
-            button.textContent = type;
+            <div class="semester-arrow">→</div>
+        `;
 
-            button.addEventListener("click", () => {
-                const matchingNotes = getChapterNotes(chapterNumber)
-                    .filter(note =>
-                        note.type === type &&
-                        isValidPdfLink(note.pdfLink)
-                    );
+        card.onclick = ()=>showSemester(sem);
 
-                if (matchingNotes.length === 0) {
-                    alert(`No ${type} PDF is available for this chapter yet.`);
-                    return;
-                }
-
-                matchingNotes.forEach(note => {
-                    window.open(
-                        note.pdfLink,
-                        "_blank",
-                        "noopener,noreferrer"
-                    );
-                });
-            });
-
-            options.appendChild(button);
-        });
-
-        getChapterNotes(chapterNumber).forEach(note => {
-            if (
-                !["Syllabus", "Assignment"].includes(note.type) &&
-                isValidPdfLink(note.pdfLink)
-            ) {
-                savedPdfs.appendChild(makePdfLink(note));
-            }
-        });
-
-        if (isAdmin) {
-            const addButton = document.createElement("button");
-
-            addButton.type = "button";
-            addButton.className = "admin-add-button";
-            addButton.textContent = "＋ Upload PDF";
-
-            addButton.addEventListener("click", () => {
-                addPdfToChapter(chapterNumber);
-            });
-
-            options.appendChild(addButton);
-        }
-
-        card.appendChild(number);
-        card.appendChild(name);
-        card.appendChild(options);
-        card.appendChild(savedPdfs);
-
-        chapterGrid.appendChild(card);
-    });
-
-    applySearch();
+        semesterGrid.appendChild(card);
+    }
 }
 
-/* UPLOAD PDF FORM */
 
-async function addPdfToChapter(chapterNumber) {
-    const user = auth.currentUser;
+/* SHOW SUBJECTS */
 
-    if (!user || user.uid !== ADMIN_UID) {
-        alert("You are not signed in with the authorized admin account.");
+function showSemester(sem){
+
+    document.querySelectorAll(".semester-card")
+        .forEach(card=>{
+
+            card.classList.toggle(
+                "active",
+                Number(card.dataset.semester)===sem
+            );
+
+        });
+
+    document.getElementById("subjectTitle").textContent =
+        `Semester ${sem} Subjects`;
+
+    const subjectGrid =
+        document.getElementById("subjectGrid");
+
+    subjectGrid.innerHTML = "";
+
+    semesters[sem].forEach((subject,index)=>{
+
+        const card = document.createElement("div");
+
+        card.className = "subject-card";
+
+        const top = document.createElement("div");
+        top.className = "subject-top";
+
+        const icon = document.createElement("div");
+        icon.className = "subject-icon";
+        icon.textContent = "📚";
+
+        const info = document.createElement("div");
+        info.className = "subject-info";
+
+        const name = document.createElement("h3");
+        name.textContent = subject;
+
+        const number = document.createElement("p");
+        number.textContent =
+            `Subject ${index+1} · Semester ${sem}`;
+
+        info.append(name,number);
+        top.append(icon,info);
+
+        const actions = document.createElement("div");
+        actions.className = "subject-actions";
+
+        const viewButton = document.createElement("button");
+
+        viewButton.className = "view-button";
+        viewButton.textContent = "👁 View PDFs";
+
+        viewButton.onclick = ()=>{
+            openModal("view",subject);
+        };
+
+        const uploadButton = document.createElement("button");
+
+        uploadButton.className = "upload-button";
+        uploadButton.textContent = "⬆ Upload PDF";
+
+        uploadButton.onclick = ()=>{
+            openModal("upload",subject);
+        };
+
+        actions.append(viewButton,uploadButton);
+
+        card.append(top,actions);
+
+        subjectGrid.appendChild(card);
+
+    });
+
+    document.getElementById("subjectSection")
+        .classList.add("show");
+
+    const url = new URL(window.location.href);
+
+    url.searchParams.set("semester",sem);
+
+    history.replaceState(
+        {semester:sem},
+        "",
+        url
+    );
+
+    document.getElementById("subjectSection")
+        .scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+}
+
+
+/* OPEN MODAL */
+
+function openModal(type,subject){
+
+    const overlay =
+        document.getElementById("modalOverlay");
+
+    const title =
+        document.getElementById("modalTitle");
+
+    const icon =
+        document.getElementById("modalIcon");
+
+    const emptyTitle =
+        document.getElementById("emptyTitle");
+
+    const message =
+        document.getElementById("emptyMessage");
+
+    if(type==="view"){
+
+        title.textContent = "📄 " + subject;
+
+        icon.textContent = "📂";
+
+        emptyTitle.textContent =
+            "No Question Papers Yet";
+
+        message.textContent =
+            "Question papers for this subject will appear here once they are uploaded.";
+
+    }else{
+
+        title.textContent = "⬆ Upload - " + subject;
+
+        icon.textContent = "📤";
+
+        emptyTitle.textContent =
+            "PDF Upload Coming Soon";
+
+        message.textContent =
+            "The upload section is designed and will be connected to the admin system later.";
+
+    }
+
+    overlay.classList.add("show");
+}
+
+
+/* CLOSE MODAL */
+
+function closeModal(event){
+
+    if(event && event.target!==event.currentTarget){
         return;
     }
 
-    const oldForm = document.getElementById("pdf-upload-form");
-
-    if (oldForm) oldForm.remove();
-
-    const form = document.createElement("div");
-    form.id = "pdf-upload-form";
-
-    form.style.cssText = `
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        background: rgba(0,0,0,0.55);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-    `;
-
-    form.innerHTML = `
-        <div style="
-            background: var(--card-bg, white);
-            color: var(--text-color, #111827);
-            padding: 24px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 400px;
-            box-sizing: border-box;
-        ">
-            <h3 style="margin-bottom:18px">Upload PDF</h3>
-
-            <label for="pdf-title">PDF Title</label>
-            <input id="pdf-title" type="text"
-                placeholder="Enter PDF title"
-                style="display:block;width:100%;padding:10px;margin:8px 0 16px">
-
-            <label for="pdf-type">Content Type</label>
-            <select id="pdf-type"
-                style="display:block;width:100%;padding:10px;margin:8px 0 16px">
-                <option value="Syllabus">Syllabus</option>
-                <option value="Assignment">Assignment</option>
-            </select>
-
-            <label for="pdf-file">Choose PDF</label>
-            <input id="pdf-file" type="file"
-                accept=".pdf,application/pdf"
-                style="display:block;width:100%;margin:8px 0 20px">
-
-            <div style="display:flex;gap:10px">
-                <button id="pdf-cancel" type="button"
-                    style="flex:1;padding:10px;cursor:pointer">
-                    Cancel
-                </button>
-
-                <button id="pdf-submit" type="button"
-                    style="flex:1;padding:10px;cursor:pointer">
-                    Upload
-                </button>
-            </div>
-
-            <p id="pdf-form-status" role="status"
-                style="margin-top:12px;overflow-wrap:anywhere"></p>
-        </div>
-    `;
-
-    document.body.appendChild(form);
-
-    const titleInput = form.querySelector("#pdf-title");
-    const typeInput = form.querySelector("#pdf-type");
-    const fileInput = form.querySelector("#pdf-file");
-    const submitButton = form.querySelector("#pdf-submit");
-    const status = form.querySelector("#pdf-form-status");
-
-    form.querySelector("#pdf-cancel").onclick = () => {
-        form.remove();
-    };
-
-    submitButton.onclick = async () => {
-        const title = titleInput.value.trim();
-        const type = typeInput.value;
-        const file = fileInput.files[0];
-
-        if (!title) {
-            status.textContent = "Please enter a PDF title.";
-            titleInput.focus();
-            return;
-        }
-
-        if (!file) {
-            status.textContent = "Please choose a PDF file.";
-            return;
-        }
-
-        if (
-            file.type !== "application/pdf" ||
-            !file.name.toLowerCase().endsWith(".pdf")
-        ) {
-            status.textContent = "Please select a PDF file.";
-            return;
-        }
-
-        if (file.size === 0 || file.size > 50 * 1024 * 1024) {
-            status.textContent =
-                "Choose a PDF smaller than 50 MB.";
-            return;
-        }
-
-        submitButton.disabled = true;
-        status.textContent = "Uploading PDF... Please wait.";
-
-        try {
-            const token = await user.getIdToken();
-
-            const formData = new FormData();
-            formData.append("file", file);
-
-            const response = await fetch(UPLOAD_FUNCTION_URL, {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${token}`
-                },
-                body: formData
-            });
-
-            const result = await response.json();
-
-            if (!response.ok || !result.success || !result.pdfLink) {
-                throw new Error(
-                    result.error || "PDF upload failed."
-                );
-            }
-
-            if (!isValidPdfLink(result.pdfLink)) {
-                throw new Error(
-                    "The storage service returned an invalid PDF link."
-                );
-            }
-
-            status.textContent = "Saving PDF information...";
-
-            await addDoc(collection(db, "notes"), {
-                semester: `Semester ${semester}`,
-                subject: subjectName,
-                chapter: chapterNumber,
-                type: type,
-                title: title,
-                pdfLink: result.pdfLink,
-                storagePath: result.path || "",
-                createdAt: serverTimestamp()
-            });
-
-            await loadNotes();
-
-            form.remove();
-
-            pageStatus.textContent =
-                "PDF uploaded and saved successfully!";
-        } catch (error) {
-            console.error("PDF upload error:", error);
-
-            status.textContent =
-                "Upload failed: " + error.message;
-
-            submitButton.disabled = false;
-        }
-    };
-
-    titleInput.focus();
+    document.getElementById("modalOverlay")
+        .classList.remove("show");
 }
 
-/* SEARCH */
-
-function applySearch() {
-    const search = searchInput.value.toLowerCase();
-
-    document.querySelectorAll(".chapter-card").forEach(card => {
-        card.style.display =
-            card.innerText.toLowerCase().includes(search) ? "" : "none";
-    });
-}
-
-searchInput.addEventListener("input", applySearch);
 
 /* SHARED DARK MODE */
 
-function applyDarkMode() {
-    const enabled = localStorage.getItem("darkMode") === "enabled";
+function toggleDarkMode(){
 
-    document.body.classList.toggle("dark-mode", enabled);
-
-    darkModeButton.textContent = enabled ? "☀️" : "🌙";
-}
-
-applyDarkMode();
-
-darkModeButton.addEventListener("click", () => {
     const enabled =
-        !document.body.classList.contains("dark-mode");
+        localStorage.getItem("darkMode") !== "enabled";
 
     localStorage.setItem(
         "darkMode",
         enabled ? "enabled" : "disabled"
     );
 
-    applyDarkMode();
+    document.body.classList.toggle(
+        "dark-mode",
+        enabled
+    );
+
+    updateDarkIcon();
+}
+
+
+function updateDarkIcon(){
+
+    const enabled =
+        localStorage.getItem("darkMode")==="enabled";
+
+    document.getElementById("darkButton").textContent =
+        enabled ? "☀️" : "🌙";
+}
+
+
+/* LOAD SAVED DARK MODE AND SEMESTER */
+
+window.addEventListener("DOMContentLoaded",()=>{
+
+    const enabled =
+        localStorage.getItem("darkMode")==="enabled";
+
+    document.body.classList.toggle(
+        "dark-mode",
+        enabled
+    );
+
+    updateDarkIcon();
+
+    createSemesters();
+
+    const savedSemester =
+        new URLSearchParams(window.location.search)
+        .get("semester");
+
+    if(savedSemester && semesters[savedSemester]){
+
+        showSemester(Number(savedSemester));
+
+    }
+
 });
 
-/* LOGIN LINK */
 
-function showLoginLink() {
-    loginAction.replaceChildren();
+/* ESCAPE KEY */
 
-    const link = document.createElement("a");
+document.addEventListener("keydown",event=>{
 
-    link.className = "login-link";
-    link.href = "login.html";
-    link.textContent = "Go to Login";
-
-    loginAction.appendChild(link);
-}
-
-/* FIREBASE LOGIN AND ADMIN STATUS */
-
-async function startPage() {
-    pageStatus.textContent = "Checking Firebase login...";
-
-    try {
-        await setPersistence(auth, browserLocalPersistence);
-
-        onAuthStateChanged(auth, async user => {
-            loginAction.replaceChildren();
-
-            isAdmin = !!user && user.uid === ADMIN_UID;
-
-            renderChapters();
-
-            if (!user) {
-                pageStatus.textContent =
-                    "Not logged in. Please sign in first.";
-
-                showLoginLink();
-            } else if (!isAdmin) {
-                pageStatus.textContent =
-                    "Signed in, but this account is not the authorized admin.";
-            } else {
-                pageStatus.textContent =
-                    "Admin recognized. Upload buttons should be visible.";
-            }
-
-            await loadNotes();
-
-            if (!user) {
-                pageStatus.textContent =
-                    "Not logged in. Please sign in first.";
-
-                showLoginLink();
-            } else if (!isAdmin) {
-                pageStatus.textContent =
-                    "Signed in, but this account is not the authorized admin.";
-            } else {
-                pageStatus.textContent =
-                    "Admin recognized. Upload buttons should be visible.";
-
-                renderChapters();
-            }
-        });
-    } catch (error) {
-        console.error("Firebase authentication error:", error);
-
-        pageStatus.textContent =
-            "Firebase authentication error: " + error.message;
+    if(event.key==="Escape"){
+        closeModal();
     }
-}
 
-/* INITIALIZE PAGE */
+});
 
-renderChapters();
-startPage();
 </script>
 
 </body>
